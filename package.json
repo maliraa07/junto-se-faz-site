@@ -1,0 +1,11 @@
+{
+  "name": "nexo-informatica",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Loja front-end de informática com checkout Pix e mock identificado da gateway Juntos Se Faz.",
+  "type": "module",
+  "scripts": {
+    "start": "python -m http.server 5500",
+    "test": "node --test tests/"
+  }
+}

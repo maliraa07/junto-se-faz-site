@@ -1,27 +1,26 @@
-# Variáveis de ambiente locais (nunca versionar segredos)
+# Segredos e ambiente local
 .env
-.env.*
-!.env.example
+.env.local
+.env.*.local
+config.local.js
 
-# Dependências e artefatos, caso alguma ferramenta seja adicionada no futuro
-node_modules/
-dist/
-coverage/
-
-# Python (servidor estático local)
-__pycache__/
-*.pyc
-
-# Sistema operacional
+# Sistema
 .DS_Store
 Thumbs.db
 desktop.ini
 
-# Editores
+# Editor
+.vscode/
 .idea/
-.vscode/*
-!.vscode/extensions.json
 *.swp
 
-# Logs
-*.log
+# Dependências e build, caso sejam adicionados depois
+node_modules/
+dist/
+coverage/
+
+# Referência visual local, fora do desafio
+Site - GLORIA/
+__pycache__/
+*.pyc
+*.db
