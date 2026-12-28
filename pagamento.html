@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070707">
+  <meta name="description" content="Acompanhamento do pagamento de demonstração da Nexo Informática.">
+  <title>Pagamento | Nexo Informática</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=azul">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="site-header" id="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-logo">N</span>
+        Nexo <span class="brand-sub">Informática</span>
+      </a>
+      <nav class="nav" aria-label="Principal">
+        <a href="index.html#catalogo">Produtos</a>
+        <a href="index.html">Início</a>
+      </nav>
+      <form class="search-form" action="index.html#catalogo" role="search">
+        <input type="search" name="q" placeholder="Buscar produtos" aria-label="Buscar produtos">
+        <button type="submit" aria-label="Buscar">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16.5 21 21"/></svg>
+        </button>
+      </form>
+    </div>
+  </header>
+
+  <main id="conteudo" class="section">
+    <div class="wrap">
+      <p class="banner">
+        Mock identificado: os status abaixo demonstram a interface. Eles não são retornos da API Juntos Se Faz. Nenhuma aprovação real é simulada.
+      </p>
+      <div id="live-region" class="live" aria-live="polite"></div>
+
+      <div id="payment-missing" class="panel hidden">
+        <h1>Nenhum pagamento em andamento</h1>
+        <p>Comece pelo catálogo, escolha um produto e preencha o checkout.</p>
+        <a class="btn btn-primary" href="index.html#catalogo">Ir ao catálogo</a>
+      </div>
+
+      <div id="payment-view" class="payment-grid hidden">
+        <section class="status-card">
+          <p class="eyebrow">Pagamento Pix</p>
+          <h1 id="status-title">Carregando</h1>
+          <p><span class="status-pill" id="status-pill">...</span></p>
+          <p id="status-copy" class="lead"></p>
+
+          <div id="pending-box" class="hidden">
+            <p>Código Pix de demonstração. Ele não pode ser pago.</p>
+            <p class="pix-box" id="pix-code"></p>
+            <p>Este código expira em <strong id="timer">15:00</strong>.</p>
+            <div class="status-actions">
+              <button class="btn btn-secondary" id="copy-button" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M5 16V6a2 2 0 0 1 2-2h10"/></svg>Copiar código</button>
+              <button class="btn btn-ghost" id="cancel-button" type="button">Cancelar pagamento</button>
+            </div>
+          </div>
+
+          <div class="demo-panel">
+            <h2>Controles do mock</h2>
+            <p class="muted">Estes botões não consultam a gateway. A prévia de sucesso só mostra o layout da tela: o status do pagamento não muda para aprovado.</p>
+            <div class="status-actions">
+              <button class="btn btn-secondary" id="preview-success" type="button">Pré-visualizar tela de sucesso</button>
+              <button class="btn btn-ghost" id="close-preview" type="button">Voltar ao status do mock</button>
+              <button class="btn btn-ghost" type="button" data-demo-status="failed">Mostrar falha</button>
+              <button class="btn btn-ghost" type="button" data-demo-status="declined">Mostrar recusa</button>
+            </div>
+          </div>
+
+          <div class="status-actions">
+            <a class="btn btn-ghost" href="index.html#catalogo">Voltar à loja</a>
+          </div>
+        </section>
+
+        <aside class="summary-card">
+          <p class="eyebrow">Pedido</p>
+          <h2>Resumo</h2>
+          <div class="meta-row"><span>Produto</span><strong id="order-product"></strong></div>
+          <div class="meta-row"><span>Cliente</span><strong id="order-customer"></strong></div>
+          <div class="meta-row"><span>Total</span><strong id="order-total"></strong></div>
+          <div class="meta-row"><span>Referência</span><strong id="order-reference"></strong></div>
+          <div class="meta-row"><span>Status do mock</span><strong id="order-status"></strong></div>
+          <div class="meta-row"><span>Ambiente</span><strong id="order-environment"></strong></div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>Nexo Informática · retorno visual do pagamento</p>
+      <p>Gateway estudada: Juntos Se Faz</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/payment.js?v=gloria"></script>
+  <script type="module" src="js/motion.js?v=gloria"></script>
+</body>
+</html>
