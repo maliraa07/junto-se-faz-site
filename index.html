@@ -1,212 +1,276 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- Só arquivos próprios. connect-src 'none': a página não faz chamadas de rede. -->
-    <meta
-      http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'"
-    >
-    <meta name="referrer" content="no-referrer">
-    <meta name="theme-color" content="#1d3a9e">
-    <meta
-      name="description"
-      content="Oficina de cerâmica para iniciantes em São Paulo, 20 de fevereiro de 2027. Projeto de demonstração."
-    >
-    <title>Primeira Peça · oficina de cerâmica</title>
-    <link rel="icon" href="assets/tigela.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="styles/main.css">
-    <script type="module" src="src/main.js"></script>
-  </head>
-  <body>
-    <a class="skip-link" href="#ingressos">Ir para os ingressos</a>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070707">
+  <meta name="description" content="Nexo Informática: periféricos e hardware com checkout Pix em ambiente de demonstração.">
+  <title>Nexo Informática | Loja de tecnologia</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=azul">
+  <script>
+    try {
+      if (sessionStorage.getItem("nexo-boot") || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("booted");
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="boot" id="boot" aria-hidden="true"><strong>NEXO</strong></div>
 
-    <p class="demo-strip">
-      <strong>Demonstração.</strong> O pagamento é simulado e nada será cobrado. Use dados fictícios.
-    </p>
+  <header class="site-header" id="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-logo">N</span>
+        Nexo <span class="brand-sub">Informática</span>
+      </a>
+      <nav class="nav" aria-label="Principal">
+        <a href="index.html">Início</a>
+        <a href="#catalogo">Produtos</a>
+        <a href="#como-funciona">Pagamento</a>
+      </nav>
+      <form class="search-form" id="search-form" role="search">
+        <input id="search-input" type="search" placeholder="Buscar teclado, mouse, SSD..." aria-label="Buscar produtos">
+        <button type="submit" aria-label="Buscar">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16.5 21 21"/></svg>
+        </button>
+      </form>
+    </div>
+  </header>
 
-    <header class="hero">
-      <div class="hero__inner">
-        <div class="hero__text">
-          <h1>Primeira Peça</h1>
-          <p class="hero__lead">
-            Uma tarde de cerâmica para quem nunca encostou no barro. Você chega sem saber nada e
-            termina com uma tigela feita por você.
-          </p>
-          <dl class="facts">
-            <div>
-              <dt>Quando</dt>
-              <dd><time datetime="2027-02-20T14:00-03:00">Sábado, 20 de fevereiro de 2027, das 14h às 18h</time></dd>
-            </div>
-            <div>
-              <dt>Onde</dt>
-              <dd>Vila Madalena, São Paulo</dd>
-            </div>
-          </dl>
-          <a class="button button--light" href="#ingressos">Escolher ingressos</a>
+  <div class="category-bar">
+    <div class="wrap category-inner" id="category-bar" aria-label="Categorias"></div>
+  </div>
+
+  <main id="conteudo">
+    <section class="hero">
+      <div class="wrap hero-stage">
+        <div class="hero-copy reveal">
+          <p class="hero-kicker">Loja de demonstração · setup</p>
+          <h1>O drop do setup começa aqui.</h1>
+          <p class="hero-lead">Periféricos e hardware para estudo, trabalho e jogo. A vitrine é a experiência da loja; o Pix é só demonstração, sem aprovação real.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#ofertas">Ver o drop</a>
+            <a class="btn btn-ghost" href="#catalogo">Entrar na loja</a>
+          </div>
+          <div class="hero-proof">
+            <span><b>10x</b> no cartão</span>
+            <span><b>Pix</b> no checkout</span>
+            <span><b>8</b> peças na vitrine</span>
+          </div>
         </div>
-        <img class="hero__image" src="assets/tigela.svg" alt="" width="480" height="400">
-      </div>
-    </header>
-
-    <main>
-      <section class="section" aria-labelledby="tarde-titulo">
-        <h2 id="tarde-titulo">Como é a tarde</h2>
-        <ol class="schedule">
-          <li>
-            <span class="schedule__time">14h</span>
-            <h3>Conhecer o barro</h3>
-            <p>Amassar, tirar o ar e sentir o ponto certo da argila.</p>
-          </li>
-          <li>
-            <span class="schedule__time">15h</span>
-            <h3>Levantar a tigela</h3>
-            <p>Modelagem à mão, com a técnica do rolinho, no seu ritmo.</p>
-          </li>
-          <li>
-            <span class="schedule__time">17h</span>
-            <h3>Dar o acabamento</h3>
-            <p>Alisar, texturizar e assinar o fundo da peça.</p>
-          </li>
-        </ol>
-      </section>
-
-      <section class="section checkout" id="ingressos" aria-labelledby="ingressos-titulo">
-        <h2 id="ingressos-titulo">Ingressos</h2>
-        <noscript><p class="alert">Ative o JavaScript do navegador para comprar ingressos.</p></noscript>
-
-        <form class="checkout__form" data-checkout-form novalidate>
-          <div class="checkout__fields">
-            <div class="alert" data-form-alert tabindex="-1" hidden>
-              <strong data-form-alert-title></strong>
-              <span data-form-alert-text></span>
+        <aside class="hero-deal reveal">
+          <div class="hero-deal-stage">
+            <span class="stamp">Oferta<br>relâmpago</span>
+            <span class="offtag">19% off</span>
+            <p class="deal-label" style="color:#2f6bff">Destaque da semana</p>
+            <h2>Teclado K75</h2>
+            <p>Switch marrom, ABNT2 e visual de setup limpo.</p>
+            <p class="deal-price"><s>R$ 429,90</s> <strong>R$ 349,90</strong></p>
+            <div class="countdown" aria-live="polite">
+              <span><b id="cd-h">00</b>h</span>
+              <span><b id="cd-m">00</b>m</span>
+              <span><b id="cd-s">00</b>s</span>
             </div>
-
-            <fieldset data-tickets aria-describedby="ingressos-limite ingressos-erro">
-              <legend>Escolha os ingressos</legend>
-              <p class="hint" id="ingressos-limite" data-ticket-limit></p>
-              <ul class="tickets" data-ticket-list></ul>
-              <p class="field-error" id="ingressos-erro" data-ticket-error></p>
-            </fieldset>
-
-            <fieldset data-buyer>
-              <legend>Seus dados</legend>
-              <div class="fields">
-                <div class="field field--wide">
-                  <label for="name">Nome completo</label>
-                  <input id="name" name="name" type="text" autocomplete="name" maxlength="100"
-                    required aria-describedby="name-error">
-                  <p class="field-error" id="name-error"></p>
-                </div>
-                <div class="field field--wide">
-                  <label for="email">E-mail</label>
-                  <input id="email" name="email" type="email" autocomplete="email" maxlength="254"
-                    required aria-describedby="email-error">
-                  <p class="field-error" id="email-error"></p>
-                </div>
-                <div class="field">
-                  <label for="cpf">CPF</label>
-                  <input id="cpf" name="cpf" type="text" inputmode="numeric" autocomplete="off"
-                    placeholder="000.000.000-00" required aria-describedby="cpf-hint cpf-error">
-                  <p class="hint" id="cpf-hint">Identifica você na entrada. Não vai para o gateway.</p>
-                  <p class="field-error" id="cpf-error"></p>
-                </div>
-                <div class="field">
-                  <label for="phone">Celular (opcional)</label>
-                  <input id="phone" name="phone" type="tel" autocomplete="tel-national"
-                    placeholder="(11) 91234-5678" aria-describedby="phone-hint phone-error">
-                  <p class="hint" id="phone-hint">Só para avisos sobre a oficina.</p>
-                  <p class="field-error" id="phone-error"></p>
-                </div>
-              </div>
-            </fieldset>
-          </div>
-
-          <aside class="summary" aria-labelledby="resumo-titulo">
-            <h3 id="resumo-titulo">Resumo</h3>
-            <ul class="summary__items" data-summary-items></ul>
-            <p class="summary__empty" data-summary-empty>Nenhum ingresso escolhido.</p>
-            <p class="summary__total">
-              <span>Total</span>
-              <strong data-summary-total aria-live="polite"></strong>
-            </p>
-            <button class="button button--primary" type="submit" data-pay>
-              <span class="spinner" data-pay-spinner hidden></span>
-              <span data-pay-label>Pagar com Pix</span>
-            </button>
-            <p class="hint">Gateway: Juntos Se Faz, em modo simulado.</p>
-          </aside>
-        </form>
-
-        <section class="payment" data-payment aria-labelledby="pagamento-titulo" hidden>
-          <p class="simulated-tag">Pagamento simulado</p>
-          <h3 id="pagamento-titulo" data-payment-title tabindex="-1"></h3>
-          <p data-payment-text></p>
-
-          <dl class="payment__details">
-            <div><dt>Pedido</dt><dd data-payment-order></dd></div>
-            <div><dt>Valor</dt><dd data-payment-total></dd></div>
-            <div><dt>Código do pagamento</dt><dd data-payment-id></dd></div>
-          </dl>
-
-          <div data-payment-pending>
-            <label for="pix-code">Pix copia e cola</label>
-            <div class="pix">
-              <input id="pix-code" type="text" readonly data-pix-code aria-describedby="pix-hint">
-              <button class="button" type="button" data-copy>Copiar código</button>
-            </div>
-            <p class="hint" id="pix-hint">Código de teste: nenhum banco consegue pagar.</p>
-            <p class="copy-feedback" data-copy-feedback role="status"></p>
-            <p class="waiting">
-              <span class="spinner"></span>
-              <span data-waiting role="status"></span>
-            </p>
-          </div>
-
-          <p class="alert" data-cancel-error role="alert" hidden>
-            Não foi possível cancelar. O pagamento continua pendente; tente de novo.
-          </p>
-
-          <div class="payment__actions">
-            <button class="button" type="button" data-cancel>Cancelar pagamento</button>
-            <button class="button button--primary" type="button" data-retry>Tentar de novo</button>
-            <button class="button button--primary" type="button" data-restart>Fazer outro pedido</button>
-          </div>
-        </section>
-
-        <aside class="simulator" data-simulator aria-labelledby="simulador-titulo">
-          <h3 id="simulador-titulo">Painel de simulação</h3>
-
-          <fieldset data-simulator-create>
-            <legend>O que o gateway deve responder ao clicar em “Pagar com Pix”?</legend>
-            <div class="simulator__options">
-              <label><input type="radio" name="scenario" value="pending" checked> Criar o Pix</label>
-              <label><input type="radio" name="scenario" value="declined"> Recusar</label>
-              <label><input type="radio" name="scenario" value="failed"> Falhar</label>
-              <label><input type="radio" name="scenario" value="unavailable"> Ficar fora do ar</label>
-              <label><input type="radio" name="scenario" value="offline"> Ficar sem conexão</label>
-            </div>
-          </fieldset>
-
-          <div data-simulator-pending hidden>
-            <p>Você faz o papel do banco. O que acontece com este Pix?</p>
-            <div class="simulator__options">
-              <button class="button" type="button" data-simulate="approve">Aprovar</button>
-              <button class="button" type="button" data-simulate="decline">Recusar</button>
-              <button class="button" type="button" data-simulate="expire">Deixar expirar</button>
-            </div>
-            <p data-simulator-feedback role="status"></p>
+            <a class="btn btn-block" href="checkout.html?id=teclado-k75">Aproveitar agora</a>
+            <a class="deal-link" href="produto.html?id=teclado-k75">Ver detalhes do teclado</a>
           </div>
         </aside>
-      </section>
-    </main>
+      </div>
+    </section>
 
-    <footer class="footer">
-      <p>
-        Projeto de demonstração para um processo seletivo. O evento é fictício e nenhum dado
-        digitado sai do seu navegador.
-      </p>
-    </footer>
-  </body>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>Frete fictício em toda a vitrine <i>✦</i></span>
+          <span>Pix de demonstração <i>✦</i></span>
+          <span>Mock identificado <i>✦</i></span>
+          <span>Sem aprovação real <i>✦</i></span>
+          <span>Use só dados fictícios <i>✦</i></span>
+        </div>
+        <div class="marquee-group">
+          <span>Frete fictício em toda a vitrine <i>✦</i></span>
+          <span>Pix de demonstração <i>✦</i></span>
+          <span>Mock identificado <i>✦</i></span>
+          <span>Sem aprovação real <i>✦</i></span>
+          <span>Use só dados fictícios <i>✦</i></span>
+        </div>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="wrap trust-bar">
+        <article class="trust-item reveal">
+          <p class="kicker">01</p>
+          <strong>Frete grátis</strong>
+          <span>Prazo fictício em toda a vitrine</span>
+        </article>
+        <article class="trust-item reveal">
+          <p class="kicker">02</p>
+          <strong>Pague no Pix</strong>
+          <span>Checkout de demonstração, mock identificado</span>
+        </article>
+        <article class="trust-item reveal">
+          <p class="kicker">03</p>
+          <strong>Compra de teste</strong>
+          <span>Nenhuma cobrança real é criada</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="ofertas" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Destaques</p>
+            <h2>O drop</h2>
+          </div>
+          <a href="#catalogo">Ver todos os produtos</a>
+        </div>
+        <div class="campaign-grid">
+          <a class="campaign-card reveal" href="#catalogo" data-jump-category="Periféricos">
+            <p>Home office</p>
+            <h3>Teclado + mouse</h3>
+            <span>Montar kit</span>
+          </a>
+          <a class="campaign-card reveal" href="produto.html?id=ssd-1tb">
+            <p>Upgrade</p>
+            <h3>SSD 1 TB</h3>
+            <span>Ver oferta</span>
+          </a>
+          <a class="campaign-card reveal" href="produto.html?id=headset-h1">
+            <p>Calls e aulas</p>
+            <h3>Headset H1</h3>
+            <span>Ouvir melhor</span>
+          </a>
+        </div>
+        <div class="featured-grid" id="featured-grid" style="margin-top:1rem"></div>
+      </div>
+    </section>
+
+    <section class="section" id="catalogo" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Loja</p>
+            <h2>Vitrine</h2>
+            <p class="muted" id="result-count"></p>
+          </div>
+        </div>
+        <div class="product-grid" id="product-grid"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <h3>Nenhum produto encontrado</h3>
+          <p class="muted">Tente outra busca ou escolha outra categoria.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Sacola</p>
+            <h2>Como compra</h2>
+          </div>
+        </div>
+        <div class="steps">
+          <article class="step reveal">
+            <em>01</em>
+            <h3>Escolhe a peça</h3>
+            <p>Busca, filtra ou abre o detalhe. Preço, frete e parcelamento aparecem na vitrine.</p>
+          </article>
+          <article class="step reveal">
+            <em>02</em>
+            <h3>Preenche o checkout</h3>
+            <p>Use dados fictícios. O CEP tenta completar o endereço antes de seguir.</p>
+          </article>
+          <article class="step reveal">
+            <em>03</em>
+            <h3>Inicia o Pix</h3>
+            <p>O mock mostra pendente, cancelado ou falha. A tela de sucesso é só prévia, sem aprovação.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="wrap quote-grid">
+        <article class="quote-card reveal">
+          <p>“Comprei o teclado e o mouse para estudar. A loja é clara e o checkout explica cada etapa.”</p>
+          <strong>Marina · avaliação fictícia</strong>
+        </article>
+        <article class="quote-card reveal">
+          <p>“O SSD resolveu o notebook lento. Gostei de ver o preço, o frete e o Pix na mesma tela.”</p>
+          <strong>Caio · avaliação fictícia</strong>
+        </article>
+        <article class="quote-card reveal">
+          <p>“Uso o headset nas aulas. A página do produto mostra o que vem na caixa sem enrolação.”</p>
+          <strong>Lia · avaliação fictícia</strong>
+        </article>
+      </div>
+    </section>
+
+    <section class="cta-band" id="como-funciona">
+      <div class="wrap">
+        <div>
+          <p class="section-kicker">Pronto para testar</p>
+          <h2>Escolha um produto e inicie o Pix.</h2>
+          <p>O fluxo mostra carregamento, pagamento iniciado, cancelamento ou falha. A tela de sucesso é só uma prévia, sem aprovação real.</p>
+        </div>
+        <a class="btn btn-lg" href="#catalogo">Ir para a vitrine</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap note-block">
+        <article class="panel reveal">
+          <h2>Como comprar</h2>
+          <ol>
+            <li>Busque ou filtre o produto na vitrine.</li>
+            <li>Abra o detalhe ou vá direto ao checkout.</li>
+            <li>O pagamento mostra carregamento, Pix iniciado, cancelamento ou falha. A tela de sucesso é só uma prévia, sem aprovação.</li>
+          </ol>
+        </article>
+        <article class="panel reveal">
+          <h2>Ambiente de demonstração</h2>
+          <p class="muted">A API da Juntos Se Faz pede um token privado e não oferece SDK nem checkout hospedado para o navegador. Por segurança, esta interface usa um mock identificado. Nenhum pagamento real é criado ou aprovado.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <h2>Nexo Informática</h2>
+        <p>Loja de demonstração para o desafio de front-end.</p>
+      </div>
+      <div>
+        <h2>Categorias</h2>
+        <a href="#catalogo">Periféricos</a>
+        <a href="#catalogo">Hardware</a>
+        <a href="#catalogo">Áudio</a>
+      </div>
+      <div>
+        <h2>Ajuda</h2>
+        <a href="#como-funciona">Como pagar</a>
+        <p>Use apenas dados fictícios.</p>
+      </div>
+      <div>
+        <h2>Gateway</h2>
+        <p>Juntos Se Faz · staging</p>
+        <p>Mock identificado, sem aprovação real.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/home.js?v=gloria"></script>
+  <script type="module" src="js/motion.js?v=gloria"></script>
+</body>
 </html>
