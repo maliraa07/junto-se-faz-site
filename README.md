@@ -1,147 +1,131 @@
-# Primeira Peça
+# Nexo Informática
 
-Página de venda de ingressos para uma oficina de cerâmica fictícia, com checkout via Pix pelo gateway **Juntos Se Faz**. Foi feita para o desafio técnico de Desenvolvedor Front-end Júnior.
+Loja virtual de front-end para periféricos e hardware. A pessoa escolhe um produto, preenche o checkout e acompanha o retorno visual de um pagamento Pix.
 
-O objetivo é mostrar a experiência completa de pagamento no navegador: escolher ingressos, preencher os dados, gerar o Pix e acompanhar o resultado, com validação e tratamento de erros.
+Este repositório foi feito para o desafio técnico de **Desenvolvedor Front-end Júnior**. O foco é a experiência no navegador: catálogo, formulário, validação, carregamento, pagamento iniciado, sucesso, cancelamento e falha.
 
-> **O pagamento é simulado.** A API da Juntos Se Faz só pode ser chamada por um servidor, e o desafio não permite back-end. O projeto usa um mock identificado na tela, que segue o contrato oficial da API. Os motivos estão em [Integração com o gateway](#integração-com-o-gateway).
+## Objetivo
 
-![Página no desktop](docs/desktop.png)
-
-| Celular: página, erros de validação e Pix pendente |
-| --- |
-| ![Telas no celular](docs/celular.png) |
-
-## Como executar
-
-Não há dependências para instalar nem etapa de build. Como o projeto usa módulos ES, ele precisa de um servidor de arquivos estáticos; abrir o `index.html` com dois cliques não funciona.
-
-Com Python 3, na raiz do projeto:
-
-```bash
-python -m http.server 5173
-```
-
-Depois, acesse <http://localhost:5173>. Qualquer outro servidor estático serve, como a extensão Live Server do VS Code.
-
-### Configuração
-
-Nenhuma chave é necessária. O `.env.example` existe só para registrar isso, já que o projeto não lê variáveis de ambiente. Os parâmetros públicos (tempo limite, intervalo de consulta e limite de ingressos) ficam em `src/config.js`.
-
-### Itens do enunciado que não se aplicam
-
-A seção de entrega cita banco de dados, Swagger UI e API hospedada. Este projeto é só front-end, então nenhum deles existe aqui.
-
-## Como testar o fluxo
-
-1. Escolha os ingressos e preencha os dados. Um CPF fictício válido é `529.982.247-25`.
-2. No **Painel de simulação** (tracejado, em amarelo), escolha como o gateway responde à criação do Pix.
-3. Clique em **Pagar com Pix**.
-4. Com o Pix pendente, use o painel para aprovar, recusar ou expirar. Ou clique em **Cancelar pagamento**.
-
-| Estado | Como ver |
-| --- | --- |
-| Carregamento | Logo após clicar em "Pagar com Pix" |
-| Pagamento iniciado | Opção "Criar o Pix" |
-| Sucesso | Pix pendente → "Aprovar" |
-| Cancelamento | Pix pendente → "Cancelar pagamento" |
-| Recusa | "Recusar", antes ou depois de criar o Pix |
-| Falha | Opção "Falhar" |
-| Expiração | Pix pendente → "Deixar expirar" |
-| Gateway fora do ar ou sem conexão | Opções "Ficar fora do ar" e "Ficar sem conexão" |
-
-## Integração com o gateway
-
-### Por que um mock
-
-A [documentação da Juntos Se Faz](https://www.juntosefaz.com.br/gateway/docs) oferece uma API REST. Ela não descreve SDK para navegador, chave pública nem checkout hospedado. Em dezembro de 2026, verifiquei dois impedimentos:
-
-- **Token secreto:** toda chamada exige `Authorization: Bearer <token>`. No navegador, qualquer visitante poderia ler esse token.
-- **Sem CORS:** a requisição prévia (`OPTIONS /payments`) responde `401`, sem `Access-Control-Allow-Origin`. O navegador bloquearia a chamada mesmo com um token válido.
-
-É o caso previsto no enunciado: operação exclusiva de servidor, explicada aqui e demonstrada com mock.
-
-### O que é real e o que é simulado
-
-| Parte | Situação |
-| --- | --- |
-| Montagem das requisições, leitura das respostas, tempo limite e tradução de erros (`juntos-se-faz-client.js`) | Código real, escrito conforme o contrato oficial |
-| Entrega da requisição e resposta do gateway (`mock-gateway.js`) | Simulada, em memória, sem rede |
-| Aprovação, recusa e expiração | Acionadas por quem testa, no painel de simulação |
-
-O mock usa os mesmos formatos do staging, incluindo `simulated: true` e o código `SIMULATED_PIX_NOT_PAYABLE_…`. Há uma diferença intencional: o staging não guarda estado, e o mock guarda o status em memória para a consulta periódica funcionar.
-
-### Fluxo do pagamento
-
-1. `POST /payments` cria o Pix com valor, referência, descrição, nome e e-mail.
-2. A tela mostra o código e consulta `GET /payments/:id` a cada 3 segundos.
-3. O status muda para `approved`, `declined`, `failed` ou `expired`, e a consulta para.
-4. Se a pessoa cancelar, a aplicação chama `POST /payments/:id/cancel`.
-
-A interface nunca decide sozinha que um pagamento foi aprovado. O painel altera o mock, e a tela só descobre na consulta seguinte. Um status desconhecido é tratado como pendente, nunca como sucesso.
-
-### Como ficaria em produção
-
-O cliente recebe a função de transporte por parâmetro. Em produção, ela seria trocada por um `fetch` para um back-end próprio, que guardaria o token, **recalcularia o valor** a partir do catálogo e confirmaria o status com o gateway antes de liberar os ingressos. Também seria preciso liberar esse endereço no `connect-src` da CSP.
+Demonstrar interface, usabilidade e um fluxo de pagamento client-side **sem back-end próprio**. A aplicação não cria API, não usa banco de dados e não guarda credenciais.
 
 ## Tecnologias e arquitetura
 
-HTML, CSS e JavaScript puros, com módulos ES. O projeto tem uma página só, então um framework acrescentaria instalação e build sem resolver um problema que existe aqui.
+- HTML, CSS e JavaScript com módulos ES
+- Sem framework obrigatório e sem etapa de build
+- Dados do catálogo em `js/products.js`
+- Validação em `js/validation.js`
+- Pedido temporário em `sessionStorage`
+- Pagamento isolado em `js/gateway/mock-juntosefaz.js`
 
-```text
-index.html              Marcação da página
-styles/main.css         Estilos e tokens de cor
-assets/                 Ilustração e fonte
-src/
-  main.js               Ponto de entrada: monta as dependências
-  app.js                Liga o checkout aos componentes e controla o foco
-  config.js             Parâmetros públicos
-  data/event.js         Catálogo de ingressos
-  domain/               Regras puras: pedido, dinheiro, validações, máscaras, status
-  gateway/              Cliente da API e gateway simulado
-  checkout/checkout.js  Estado e etapas do checkout, sem DOM
-  ui/                   Componentes da tela
-tests/                  Testes que rodam no navegador
+A interface conversa só com o mock local. Não existe camada de servidor neste projeto.
+
+## Como executar
+
+Pré-requisitos:
+
+- Python 3, para servir os arquivos estáticos
+- Node.js 20 ou superior, apenas para os testes
+
+Na pasta do projeto:
+
+```bash
+python -m http.server 5500
 ```
 
-A dependência vai em um sentido só: a interface usa o checkout, que usa o cliente e o domínio. Domínio, gateway e checkout não acessam o DOM, o que permite testá-los isoladamente.
+Abra [http://localhost:5500](http://localhost:5500).
 
-### Segurança
+Os módulos ES não funcionam abrindo o `index.html` direto pelo disco. Use o servidor local.
 
-- Nenhum token ou segredo no código.
-- CSP restritiva: só arquivos próprios, sem scripts inline e com `connect-src 'none'`, então a página não consegue enviar dados pela rede.
-- Dados digitados entram na tela por `textContent` ou `value`, nunca como HTML.
-- Nada é salvo em `localStorage` ou cookies. O CPF não é enviado ao gateway, porque a API não o pede.
-- O preço vem do catálogo em centavos inteiros, não de um campo da tela.
+### Banco de dados
 
-### Acessibilidade
+Não se aplica. O catálogo é estático e o pedido fica só na sessão do navegador.
 
-- Campos com rótulo, dica e erro associados por `aria-describedby`.
-- O foco vai para o primeiro campo inválido, para o aviso de erro ou para o título do resultado.
-- Foco visível, link para pular ao checkout e respeito a `prefers-reduced-motion`.
+## Variáveis de ambiente
 
-### Limitações conhecidas
+Copie `.env.example` para `.env` se quiser guardar a referência local. Nenhuma variável é secreta e o front-end **não lê** esse arquivo, porque não há bundler nem servidor de aplicação.
 
-- Recarregar a página durante um Pix pendente perde o pagamento, porque o mock vive em memória.
-- As validações do navegador ajudam quem compra, mas não substituem as de um servidor.
+Não coloque token da Juntos Se Faz no `.env`, no JavaScript ou no repositório.
+
+## Gateway escolhida
+
+**Juntos Se Faz**, ambiente staging.
+
+- Documentação: [https://www.juntosefaz.com.br/gateway/docs](https://www.juntosefaz.com.br/gateway/docs)
+- Conta e token de staging: [https://www.juntosefaz.com.br/gateway/conta](https://www.juntosefaz.com.br/gateway/conta)
+- Base da API: `https://www.juntosefaz.com.br/gateway/api/v1`
+
+### O que a documentação oficial oferece
+
+A referência pública descreve uma API REST com:
+
+- autenticação `Authorization: Bearer SEU_TOKEN`
+- criação de recursos como `POST /payments` e `POST /pix`
+- Pix simulado (`pix_code`)
+- status `pending`, `approved`, `declined` e `failed`
+- ações como cancelar
+
+Não há, na documentação consultada:
+
+- SDK JavaScript
+- chave publicável
+- checkout hospedado para redirecionar a pessoa pagadora
+
+O token de staging é credencial privada. Ele não pode ir para o código do navegador.
+
+### Limitação no front-end
+
+A integração oficial depende de uma operação autenticada com token privado. Além disso, o staging responde com `Cross-Origin-Resource-Policy: same-origin` e sem `Access-Control-Allow-Origin`, então o navegador bloqueia a chamada feita de outra origem.
+
+Por isso este projeto **não chama a API real**. Fazer isso exigiria um back-end, o que o desafio proíbe, ou expor o token no navegador, o que o desafio também proíbe.
+
+### Como o fluxo foi demonstrado
+
+O checkout usa um **mock claramente identificado**:
+
+1. A pessoa escolhe o produto e a quantidade.
+2. Preenche nome, e-mail, CPF, telefone e endereço.
+3. A loja valida os campos e mostra erros ao lado de cada input.
+4. O botão entra em carregamento e o mock devolve um pagamento `pending`, no formato parecido com a documentação (`id`, `status`, `pix_code`, `simulated`).
+5. A tela de pagamento mostra o Pix de demonstração, que **não pode ser pago**.
+6. A pessoa pode cancelar. Os botões do mock mostram recusa ou falha só para exercitar a interface.
+
+O mock marca toda resposta com `environment: "mock"`, `mock: true` e `approvalSimulated: false`. Ele **nunca** devolve `status: "approved"`.
+
+A tela de sucesso existe apenas como **prévia de layout**. O botão "Pré-visualizar tela de sucesso" não altera o status do pagamento e não simula uma aprovação real, conforme o enunciado: se a gateway exige operação server-side, o mock demonstra o fluxo sem fingir que o pagamento foi aprovado.
+
+Pagsmile também foi avaliada. O SDK JavaScript dela ainda depende de `prepay_id`, criado antes com chave secreta no servidor. Sem back-end, o mesmo limite aparece.
+
+## Swagger e API local
+
+Não se aplica. Este desafio pede uma aplicação front-end sem API própria. Não há Swagger UI nem API hospedada.
 
 ## Testes
 
-Com o servidor rodando, acesse <http://localhost:5173/tests/>. São 101 testes, sem dependências, com um executor próprio de cerca de 80 linhas (`tests/runner.js`). Eles cobrem:
+```bash
+npm test
+```
 
-- **Domínio:** totais, limites, CPF, máscaras e status.
-- **Gateway:** contrato, erros HTTP, rede, tempo limite e cenários do mock.
-- **Checkout:** clique duplo, consultas, cancelamento e nova tentativa.
-- **Fluxo na tela:** o `index.html` real, do formulário a cada resultado do pagamento.
+Os testes cobrem validação de CPF e checkout, máscaras de formulário e o contrato do mock.
+
+## Roteiro rápido
+
+1. Abra o catálogo, busque ou filtre, e escolha **Teclado mecânico Nexo K75**.
+2. Vá ao checkout e envie o formulário vazio para ver os erros.
+3. Preencha dados fictícios. Um CPF válido para teste é `529.982.247-25`.
+4. Inicie o pagamento e confira o estado **Pagamento iniciado**.
+5. Cancele, veja recusa ou falha, ou abra a prévia da tela de sucesso. Confira que o status do mock continua pendente e que a prévia diz que nada foi aprovado.
 
 ## Uso de inteligência artificial
 
-- **Ferramenta:** Grok Build, agente de programação no editor. Os commits feitos com ele têm a linha `Co-authored-by`.
-- **Etapas:** pesquisa da documentação dos gateways, arquitetura, código, testes, textos, ilustração e este README.
-- **Trechos com auxílio de IA:** todo o código foi gerado com o agente. O gateway (com mock), a tecnologia e o tema foram escolhidos por mim entre as opções apresentadas.
-- **Validação feita com o agente:** testes automatizados executados no navegador e conferência visual por capturas de tela em desktop e celular.
-- **Revisão pessoal:** _PENDENTE: descrever com suas palavras o que você leu, testou e alterou antes de entregar._
+A inteligência artificial foi usada como apoio, com revisão humana do resultado.
 
-## Créditos
+- **Ferramenta:** Cursor, com o modelo Grok.
+- **Etapas:** leitura do enunciado, consulta à documentação pública da Juntos Se Faz, organização dos arquivos, interface, validação, mock, testes e README.
+- **O que foi feito com auxílio:** estrutura inicial das páginas, textos da loja, funções de máscara e validação, estados do pagamento e esta documentação.
+- **Como foi revisado:** a documentação oficial foi conferida; a chamada de outra origem foi testada no navegador e falhou por bloqueio de CORS/CORP; o token não foi colocado no código; o fluxo foi percorrido no navegador; os testes automatizados foram executados com `npm test`.
 
-Fonte [Bricolage Grotesque](https://github.com/ateliertriay/bricolage), sob a SIL Open Font License (`assets/fonts/OFL.txt`).
+A candidata deve conseguir explicar o código, a escolha do mock e o motivo de não expor o token.
+
+## Entrega
+
+Repositório GitHub com este README, o código-fonte e o histórico de commits. Não publique senhas, tokens ou credenciais.
