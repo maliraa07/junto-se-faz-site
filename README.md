@@ -1,35 +1,114 @@
+<div align="center">
+
 # Nexo Informática
 
-Loja virtual de front-end para periféricos e hardware. A pessoa escolhe um produto, preenche o checkout e acompanha o retorno visual de um pagamento Pix.
+**Loja virtual de front-end para periféricos e hardware, com checkout Pix em ambiente de demonstração.**
 
-Este repositório foi feito para o desafio técnico de **Desenvolvedor Front-end Júnior**. O foco é a experiência no navegador: catálogo, formulário, validação, carregamento, pagamento iniciado, sucesso, cancelamento e falha.
+A pessoa escolhe um produto, preenche os dados, inicia o pagamento e acompanha o retorno visual do fluxo.
 
-## Objetivo
+[![Front-end](https://img.shields.io/badge/escopo-somente%20front--end-2f6bff?style=for-the-badge)](https://github.com/maliraa07/junto-se-faz-site)
+[![Gateway](https://img.shields.io/badge/gateway-Juntos%20Se%20Faz-111111?style=for-the-badge)](https://www.juntosefaz.com.br/gateway/docs)
+[![Pagamento](https://img.shields.io/badge/pagamento-mock%20identificado-111111?style=for-the-badge)](#gateway-e-fluxo-de-pagamento)
+[![Testes](https://img.shields.io/badge/testes-11%20passando-2f6bff?style=for-the-badge)](#testes)
 
-Demonstrar interface, usabilidade e um fluxo de pagamento client-side **sem back-end próprio**. A aplicação não cria API, não usa banco de dados e não guarda credenciais.
+[Repositório](https://github.com/maliraa07/junto-se-faz-site) · [Como executar](#como-executar) · [Roteiro de demonstração](#roteiro-de-demonstração) · [Gateway](#gateway-e-fluxo-de-pagamento)
+
+</div>
+
+---
+
+## Sobre o projeto
+
+Este repositório foi feito para o desafio técnico de **Desenvolvedor Front-end Júnior**. A proposta pede uma pequena loja ou checkout, com integração de pagamento no navegador, **sem back-end próprio**.
+
+A Nexo Informática resolve isso com uma vitrine de 8 produtos, página de detalhe, checkout validado e uma tela de acompanhamento do Pix. A experiência é de loja real. O pagamento é de demonstração, porque a gateway escolhida não oferece um fluxo seguro só no front-end.
+
+| | |
+| --- | --- |
+| **Objetivo** | Demonstrar interface, usabilidade, validação e um fluxo de pagamento client-side |
+| **Ideia** | Loja de informática com catálogo, checkout e Pix |
+| **Escopo** | HTML, CSS e JavaScript no navegador |
+| **Gateway estudada** | Juntos Se Faz, ambiente staging |
+| **Pagamento real** | Não acontece. O checkout usa um mock identificado |
+
+---
+
+## O que a aplicação faz
+
+- Apresenta a loja, a campanha e a vitrine completa
+- Permite buscar e filtrar produtos por categoria
+- Abre o detalhe do item, com preço, parcelamento e quantidade
+- Leva ao checkout com resumo do pedido
+- Valida nome, e-mail, CPF, telefone, CEP e endereço
+- Completa rua, bairro, cidade e UF pelo ViaCEP
+- Mostra carregamento ao iniciar o pagamento
+- Exibe Pix de demonstração, cancelamento, recusa e falha
+- Oferece uma prévia da tela de sucesso, sem marcar o pagamento como aprovado
+
+---
 
 ## Tecnologias e arquitetura
 
-- HTML, CSS e JavaScript com módulos ES
-- Sem framework obrigatório e sem etapa de build
-- Dados do catálogo em `js/products.js`
-- Validação em `js/validation.js`
-- Pedido temporário em `sessionStorage`
-- Pagamento isolado em `js/gateway/mock-juntosefaz.js`
+A aplicação é estática. Não há framework, bundler, API própria nem banco de dados.
 
-A interface conversa só com o mock local. Não existe camada de servidor neste projeto.
+| Camada | Como foi feita |
+| --- | --- |
+| Interface | HTML5 semântico e CSS3 responsivo |
+| Comportamento | JavaScript com módulos ES |
+| Catálogo | `js/products.js` |
+| Validação | `js/validation.js` |
+| Endereço | ViaCEP, em `js/cep.js` |
+| Pedido temporário | `sessionStorage`, em `js/storage.js` |
+| Pagamento | Mock local em `js/gateway/mock-juntosefaz.js` |
+| Testes | `node --test` |
+
+```text
+index.html          vitrine, busca, filtros e campanha
+produto.html        detalhe do produto
+checkout.html       formulário e início do pagamento
+pagamento.html      retorno visual do Pix de demonstração
+
+css/styles.css      identidade visual da loja
+js/                 regras de tela, validação e mock
+tests/              testes automatizados
+```
+
+```mermaid
+flowchart LR
+  A[Vitrine] --> B[Produto]
+  B --> C[Checkout]
+  C --> D{Campos válidos?}
+  D -- Não --> C
+  D -- Sim --> E[Mock da gateway]
+  E --> F[Pagamento iniciado]
+  F --> G[Cancelado]
+  F --> H[Recusado ou falha]
+  F --> I[Prévia da tela de sucesso]
+```
+
+A interface conversa só com o mock. O ViaCEP é o único serviço externo chamado pelo navegador, e ele não participa do pagamento.
+
+---
 
 ## Como executar
 
-Pré-requisitos:
+### Pré-requisitos
 
 - Python 3, para servir os arquivos estáticos
 - Node.js 20 ou superior, apenas para os testes
+
+### Rodar a loja
 
 Na pasta do projeto:
 
 ```bash
 python -m http.server 5500
+```
+
+Ou:
+
+```bash
+npm start
 ```
 
 Abra [http://localhost:5500](http://localhost:5500).
@@ -40,19 +119,32 @@ Os módulos ES não funcionam abrindo o `index.html` direto pelo disco. Use o se
 
 Não se aplica. O catálogo é estático e o pedido fica só na sessão do navegador.
 
+---
+
 ## Variáveis de ambiente
 
-Copie `.env.example` para `.env` se quiser guardar a referência local. Nenhuma variável é secreta e o front-end **não lê** esse arquivo, porque não há bundler nem servidor de aplicação.
+O arquivo [`.env.example`](.env.example) existe só como referência. Nenhuma variável é secreta, e o front-end **não lê** esse arquivo, porque não há bundler nem servidor de aplicação.
+
+```bash
+# referência local, sem segredos
+GATEWAY_DOCS_URL=https://www.juntosefaz.com.br/gateway/docs
+GATEWAY_API_BASE_URL=https://www.juntosefaz.com.br/gateway/api/v1
+PAYMENT_MODE=mock
+```
 
 Não coloque token da Juntos Se Faz no `.env`, no JavaScript ou no repositório.
 
-## Gateway escolhida
+---
 
-**Juntos Se Faz**, ambiente staging.
+## Gateway e fluxo de pagamento
 
-- Documentação: [https://www.juntosefaz.com.br/gateway/docs](https://www.juntosefaz.com.br/gateway/docs)
-- Conta e token de staging: [https://www.juntosefaz.com.br/gateway/conta](https://www.juntosefaz.com.br/gateway/conta)
-- Base da API: `https://www.juntosefaz.com.br/gateway/api/v1`
+**Gateway escolhida:** [Juntos Se Faz](https://www.juntosefaz.com.br/gateway/docs), ambiente staging.
+
+| Recurso | Endereço |
+| --- | --- |
+| Documentação | [https://www.juntosefaz.com.br/gateway/docs](https://www.juntosefaz.com.br/gateway/docs) |
+| Conta e token de staging | [https://www.juntosefaz.com.br/gateway/conta](https://www.juntosefaz.com.br/gateway/conta) |
+| Base da API | `https://www.juntosefaz.com.br/gateway/api/v1` |
 
 ### O que a documentação oficial oferece
 
@@ -64,7 +156,7 @@ A referência pública descreve uma API REST com:
 - status `pending`, `approved`, `declined` e `failed`
 - ações como cancelar
 
-Não há, na documentação consultada:
+Na documentação consultada, **não há**:
 
 - SDK JavaScript
 - chave publicável
@@ -77,6 +169,10 @@ O token de staging é credencial privada. Ele não pode ir para o código do nav
 A integração oficial depende de uma operação autenticada com token privado. Além disso, o staging responde com `Cross-Origin-Resource-Policy: same-origin` e sem `Access-Control-Allow-Origin`, então o navegador bloqueia a chamada feita de outra origem.
 
 Por isso este projeto **não chama a API real**. Fazer isso exigiria um back-end, o que o desafio proíbe, ou expor o token no navegador, o que o desafio também proíbe.
+
+O enunciado prevê exatamente esse caso: se a gateway exigir uma operação exclusivamente server-side, a limitação deve ser explicada no README e o fluxo deve ser demonstrado com um mock claramente identificado, **sem simular uma aprovação real**.
+
+Pagsmile também foi avaliada. O SDK JavaScript dela ainda depende de `prepay_id`, criado antes com chave secreta no servidor. Sem back-end, o mesmo limite aparece.
 
 ### Como o fluxo foi demonstrado
 
@@ -91,13 +187,23 @@ O checkout usa um **mock claramente identificado**:
 
 O mock marca toda resposta com `environment: "mock"`, `mock: true` e `approvalSimulated: false`. Ele **nunca** devolve `status: "approved"`.
 
-A tela de sucesso existe apenas como **prévia de layout**. O botão "Pré-visualizar tela de sucesso" não altera o status do pagamento e não simula uma aprovação real, conforme o enunciado: se a gateway exige operação server-side, o mock demonstra o fluxo sem fingir que o pagamento foi aprovado.
+A tela de sucesso existe apenas como **prévia de layout**. O botão **Pré-visualizar tela de sucesso** não altera o status do pagamento e não simula uma aprovação real.
 
-Pagsmile também foi avaliada. O SDK JavaScript dela ainda depende de `prepay_id`, criado antes com chave secreta no servidor. Sem back-end, o mesmo limite aparece.
+| Estado na interface | O que significa |
+| --- | --- |
+| Carregando | O checkout está enviando o pedido ao mock |
+| Pagamento iniciado | O mock devolveu `pending` e um Pix fictício |
+| Cancelado | A pessoa cancelou o pagamento de demonstração |
+| Recusado ou falha | Controles do mock, só para exercitar a interface |
+| Prévia de sucesso | Só o layout. O status do mock continua o anterior |
+
+---
 
 ## Swagger e API local
 
 Não se aplica. Este desafio pede uma aplicação front-end sem API própria. Não há Swagger UI nem API hospedada.
+
+---
 
 ## Testes
 
@@ -105,15 +211,36 @@ Não se aplica. Este desafio pede uma aplicação front-end sem API própria. N�
 npm test
 ```
 
-Os testes cobrem validação de CPF e checkout, máscaras de formulário e o contrato do mock.
+Os 11 testes cobrem:
 
-## Roteiro rápido
+- máscaras de CPF, telefone, CEP e timer do Pix
+- validação de CPF e do checkout
+- contrato do mock, inclusive a recusa em simular aprovação
+
+---
+
+## Roteiro de demonstração
 
 1. Abra o catálogo, busque ou filtre, e escolha **Teclado mecânico Nexo K75**.
 2. Vá ao checkout e envie o formulário vazio para ver os erros.
 3. Preencha dados fictícios. Um CPF válido para teste é `529.982.247-25`.
-4. Inicie o pagamento e confira o estado **Pagamento iniciado**.
-5. Cancele, veja recusa ou falha, ou abra a prévia da tela de sucesso. Confira que o status do mock continua pendente e que a prévia diz que nada foi aprovado.
+4. Use o CEP `01310-100` e saia do campo para ver o endereço ser preenchido.
+5. Inicie o pagamento e confira o estado **Pagamento iniciado**.
+6. Cancele, veja recusa ou falha, ou abra a prévia da tela de sucesso.
+7. Confira que o status do mock continua pendente e que a prévia diz que nada foi aprovado.
+
+---
+
+## Acessibilidade e experiência
+
+- Link para pular ao conteúdo
+- Campos com rótulo, erro visível e `aria-invalid`
+- Região `aria-live` para anunciar o andamento do pagamento
+- Foco visível e contraste alto na paleta preto, branco e azul
+- Layout adaptado para celular e desktop
+- Animações reduzidas quando o sistema pede `prefers-reduced-motion`
+
+---
 
 ## Uso de inteligência artificial
 
@@ -121,11 +248,21 @@ A inteligência artificial foi usada como apoio, com revisão humana do resultad
 
 - **Ferramenta:** Cursor, com o modelo Grok.
 - **Etapas:** leitura do enunciado, consulta à documentação pública da Juntos Se Faz, organização dos arquivos, interface, validação, mock, testes e README.
-- **O que foi feito com auxílio:** estrutura inicial das páginas, textos da loja, funções de máscara e validação, estados do pagamento e esta documentação.
-- **Como foi revisado:** a documentação oficial foi conferida; a chamada de outra origem foi testada no navegador e falhou por bloqueio de CORS/CORP; o token não foi colocado no código; o fluxo foi percorrido no navegador; os testes automatizados foram executados com `npm test`.
+- **O que foi feito com auxílio:** estrutura das páginas, textos da loja, funções de máscara e validação, estados do pagamento e esta documentação.
+- **Como foi revisado:** a documentação oficial foi conferida; a chamada de outra origem foi testada e falhou por bloqueio de CORS/CORP; o token não foi colocado no código; o fluxo foi percorrido no navegador; os testes automatizados foram executados com `npm test`.
 
 A candidata deve conseguir explicar o código, a escolha do mock e o motivo de não expor o token.
 
+---
+
 ## Entrega
 
-Repositório GitHub com este README, o código-fonte e o histórico de commits. Não publique senhas, tokens ou credenciais.
+Repositório: [https://github.com/maliraa07/junto-se-faz-site](https://github.com/maliraa07/junto-se-faz-site)
+
+O repositório reúne este README, o código-fonte e o histórico de commits. Não publique senhas, tokens ou credenciais.
+
+<div align="center">
+
+**Nexo Informática** · desafio Front-end Júnior · pagamento de demonstração
+
+</div>
