@@ -5,6 +5,8 @@ import './domain/order.test.js';
 import './domain/masks.test.js';
 import './domain/validators.test.js';
 import './domain/payment-status.test.js';
+import './gateway/juntos-se-faz-client.test.js';
+import './gateway/mock-gateway.test.js';
 
 function createElement(tag, className, text) {
   const element = document.createElement(tag);
