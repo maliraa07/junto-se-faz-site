@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Só arquivos próprios. connect-src 'none': a página não faz chamadas de rede. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    >
+    <meta name="referrer" content="no-referrer">
+    <meta name="theme-color" content="#1d3a9e">
+    <meta
+      name="description"
+      content="Oficina de cerâmica para iniciantes em São Paulo, 20 de fevereiro de 2027. Projeto de demonstração."
+    >
+    <title>Primeira Peça · oficina de cerâmica</title>
+    <link rel="icon" href="assets/tigela.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles/main.css">
+    <script type="module" src="src/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#ingressos">Ir para os ingressos</a>
+
+    <p class="demo-strip">
+      <strong>Demonstração.</strong> O pagamento é simulado e nada será cobrado. Use dados fictícios.
+    </p>
+
+    <header class="hero">
+      <div class="hero__inner">
+        <div class="hero__text">
+          <h1>Primeira Peça</h1>
+          <p class="hero__lead">
+            Uma tarde de cerâmica para quem nunca encostou no barro. Você chega sem saber nada e
+            termina com uma tigela feita por você.
+          </p>
+          <dl class="facts">
+            <div>
+              <dt>Quando</dt>
+              <dd><time datetime="2027-02-20T14:00-03:00">Sábado, 20 de fevereiro de 2027, das 14h às 18h</time></dd>
+            </div>
+            <div>
+              <dt>Onde</dt>
+              <dd>Vila Madalena, São Paulo</dd>
+            </div>
+          </dl>
+          <a class="button button--light" href="#ingressos">Escolher ingressos</a>
+        </div>
+        <img class="hero__image" src="assets/tigela.svg" alt="" width="480" height="400">
+      </div>
+    </header>
+
+    <main>
+      <section class="section" aria-labelledby="tarde-titulo">
+        <h2 id="tarde-titulo">Como é a tarde</h2>
+        <ol class="schedule">
+          <li>
+            <span class="schedule__time">14h</span>
+            <h3>Conhecer o barro</h3>
+            <p>Amassar, tirar o ar e sentir o ponto certo da argila.</p>
+          </li>
+          <li>
+            <span class="schedule__time">15h</span>
+            <h3>Levantar a tigela</h3>
+            <p>Modelagem à mão, com a técnica do rolinho, no seu ritmo.</p>
+          </li>
+          <li>
+            <span class="schedule__time">17h</span>
+            <h3>Dar o acabamento</h3>
+            <p>Alisar, texturizar e assinar o fundo da peça.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section checkout" id="ingressos" aria-labelledby="ingressos-titulo">
+        <h2 id="ingressos-titulo">Ingressos</h2>
+        <noscript><p class="alert">Ative o JavaScript do navegador para comprar ingressos.</p></noscript>
+
+        <form class="checkout__form" data-checkout-form novalidate>
+          <div class="checkout__fields">
+            <div class="alert" data-form-alert tabindex="-1" hidden>
+              <strong data-form-alert-title></strong>
+              <span data-form-alert-text></span>
+            </div>
+
+            <fieldset data-tickets aria-describedby="ingressos-limite ingressos-erro">
+              <legend>Escolha os ingressos</legend>
+              <p class="hint" id="ingressos-limite" data-ticket-limit></p>
+              <ul class="tickets" data-ticket-list></ul>
+              <p class="field-error" id="ingressos-erro" data-ticket-error></p>
+            </fieldset>
+
+            <fieldset data-buyer>
+              <legend>Seus dados</legend>
+              <div class="fields">
+                <div class="field field--wide">
+                  <label for="name">Nome completo</label>
+                  <input id="name" name="name" type="text" autocomplete="name" maxlength="100"
+                    required aria-describedby="name-error">
+                  <p class="field-error" id="name-error"></p>
+                </div>
+                <div class="field field--wide">
+                  <label for="email">E-mail</label>
+                  <input id="email" name="email" type="email" autocomplete="email" maxlength="254"
+                    required aria-describedby="email-error">
+                  <p class="field-error" id="email-error"></p>
+                </div>
+                <div class="field">
+                  <label for="cpf">CPF</label>
+                  <input id="cpf" name="cpf" type="text" inputmode="numeric" autocomplete="off"
+                    placeholder="000.000.000-00" required aria-describedby="cpf-hint cpf-error">
+                  <p class="hint" id="cpf-hint">Identifica você na entrada. Não vai para o gateway.</p>
+                  <p class="field-error" id="cpf-error"></p>
+                </div>
+                <div class="field">
+                  <label for="phone">Celular (opcional)</label>
+                  <input id="phone" name="phone" type="tel" autocomplete="tel-national"
+                    placeholder="(11) 91234-5678" aria-describedby="phone-hint phone-error">
+                  <p class="hint" id="phone-hint">Só para avisos sobre a oficina.</p>
+                  <p class="field-error" id="phone-error"></p>
+                </div>
+              </div>
+            </fieldset>
+          </div>
+
+          <aside class="summary" aria-labelledby="resumo-titulo">
+            <h3 id="resumo-titulo">Resumo</h3>
+            <ul class="summary__items" data-summary-items></ul>
+            <p class="summary__empty" data-summary-empty>Nenhum ingresso escolhido.</p>
+            <p class="summary__total">
+              <span>Total</span>
+              <strong data-summary-total aria-live="polite"></strong>
+            </p>
+            <button class="button button--primary" type="submit" data-pay>
+              <span class="spinner" data-pay-spinner hidden></span>
+              <span data-pay-label>Pagar com Pix</span>
+            </button>
+            <p class="hint">Gateway: Juntos Se Faz, em modo simulado.</p>
+          </aside>
+        </form>
+
+        <section class="payment" data-payment aria-labelledby="pagamento-titulo" hidden>
+          <p class="simulated-tag">Pagamento simulado</p>
+          <h3 id="pagamento-titulo" data-payment-title tabindex="-1"></h3>
+          <p data-payment-text></p>
+
+          <dl class="payment__details">
+            <div><dt>Pedido</dt><dd data-payment-order></dd></div>
+            <div><dt>Valor</dt><dd data-payment-total></dd></div>
+            <div><dt>Código do pagamento</dt><dd data-payment-id></dd></div>
+          </dl>
+
+          <div data-payment-pending>
+            <label for="pix-code">Pix copia e cola</label>
+            <div class="pix">
+              <input id="pix-code" type="text" readonly data-pix-code aria-describedby="pix-hint">
+              <button class="button" type="button" data-copy>Copiar código</button>
+            </div>
+            <p class="hint" id="pix-hint">Código de teste: nenhum banco consegue pagar.</p>
+            <p class="copy-feedback" data-copy-feedback role="status"></p>
+            <p class="waiting">
+              <span class="spinner"></span>
+              <span data-waiting role="status"></span>
+            </p>
+          </div>
+
+          <p class="alert" data-cancel-error role="alert" hidden>
+            Não foi possível cancelar. O pagamento continua pendente; tente de novo.
+          </p>
+
+          <div class="payment__actions">
+            <button class="button" type="button" data-cancel>Cancelar pagamento</button>
+            <button class="button button--primary" type="button" data-retry>Tentar de novo</button>
+            <button class="button button--primary" type="button" data-restart>Fazer outro pedido</button>
+          </div>
+        </section>
+
+        <aside class="simulator" data-simulator aria-labelledby="simulador-titulo">
+          <h3 id="simulador-titulo">Painel de simulação</h3>
+
+          <fieldset data-simulator-create>
+            <legend>O que o gateway deve responder ao clicar em “Pagar com Pix”?</legend>
+            <div class="simulator__options">
+              <label><input type="radio" name="scenario" value="pending" checked> Criar o Pix</label>
+              <label><input type="radio" name="scenario" value="declined"> Recusar</label>
+              <label><input type="radio" name="scenario" value="failed"> Falhar</label>
+              <label><input type="radio" name="scenario" value="unavailable"> Ficar fora do ar</label>
+              <label><input type="radio" name="scenario" value="offline"> Ficar sem conexão</label>
+            </div>
+          </fieldset>
+
+          <div data-simulator-pending hidden>
+            <p>Você faz o papel do banco. O que acontece com este Pix?</p>
+            <div class="simulator__options">
+              <button class="button" type="button" data-simulate="approve">Aprovar</button>
+              <button class="button" type="button" data-simulate="decline">Recusar</button>
+              <button class="button" type="button" data-simulate="expire">Deixar expirar</button>
+            </div>
+            <p data-simulator-feedback role="status"></p>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        Projeto de demonstração para um processo seletivo. O evento é fictício e nenhum dado
+        digitado sai do seu navegador.
+      </p>
+    </footer>
+  </body>
+</html>
