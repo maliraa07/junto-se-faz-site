@@ -8,6 +8,7 @@ import './domain/payment-status.test.js';
 import './gateway/juntos-se-faz-client.test.js';
 import './gateway/mock-gateway.test.js';
 import './checkout/checkout.test.js';
+import './ui/checkout-flow.test.js';
 
 function createElement(tag, className, text) {
   const element = document.createElement(tag);

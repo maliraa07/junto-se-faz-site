@@ -19,7 +19,8 @@
       <div data-report></div>
     </main>
 
-    <!-- Área onde o teste de fluxo monta a interface do checkout. -->
-    <div data-sandbox hidden></div>
+    <!-- Área onde o teste de fluxo monta a interface. Fica fora da tela, e não com
+         "hidden", porque elementos ocultos não recebem foco. -->
+    <div class="sandbox" data-sandbox></div>
   </body>
 </html>
