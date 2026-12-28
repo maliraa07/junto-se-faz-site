@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070707">
+  <meta name="description" content="Checkout da Nexo Informática com validação e início de pagamento Pix.">
+  <title>Checkout | Nexo Informática</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=azul">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="site-header" id="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-logo">N</span>
+        Nexo <span class="brand-sub">Informática</span>
+      </a>
+      <nav class="nav" aria-label="Principal">
+        <a href="index.html#catalogo">Produtos</a>
+        <a href="index.html">Início</a>
+      </nav>
+      <form class="search-form" action="index.html#catalogo" role="search">
+        <input type="search" name="q" placeholder="Buscar produtos" aria-label="Buscar produtos">
+        <button type="submit" aria-label="Buscar">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16.5 21 21"/></svg>
+        </button>
+      </form>
+    </div>
+  </header>
+
+  <main id="conteudo" class="section">
+    <div class="wrap">
+      <p class="banner">
+        Modo demonstração (mock). Esta tela não envia token privado e não cria cobrança real na Juntos Se Faz.
+      </p>
+      <p id="page-banner" class="banner" hidden></p>
+      <div id="live-region" class="live" aria-live="polite"></div>
+
+      <div id="checkout-missing" class="panel hidden">
+        <h1>Não há produto para pagar</h1>
+        <p>Escolha um item no catálogo antes de abrir o checkout.</p>
+        <a class="btn btn-primary" href="index.html#catalogo">Ir ao catálogo</a>
+      </div>
+
+      <div id="checkout-view" class="checkout-grid hidden">
+        <section class="panel">
+          <p class="eyebrow">Checkout</p>
+          <h1>Dados para o pedido</h1>
+          <p class="muted">Use dados fictícios. Os campos são validados antes de iniciar o pagamento.</p>
+
+          <form id="checkout-form" novalidate>
+            <div class="form-grid">
+              <div class="field full">
+                <label for="name">Nome completo</label>
+                <input id="name" name="name" autocomplete="name" required>
+                <p class="error" id="error-name"></p>
+              </div>
+              <div class="field">
+                <label for="email">E-mail</label>
+                <input id="email" name="email" type="email" autocomplete="email" required>
+                <p class="error" id="error-email"></p>
+              </div>
+              <div class="field">
+                <label for="cpf">CPF</label>
+                <input id="cpf" name="cpf" inputmode="numeric" autocomplete="off" required>
+                <p class="error" id="error-cpf"></p>
+              </div>
+              <div class="field">
+                <label for="phone">Telefone</label>
+                <input id="phone" name="phone" inputmode="tel" autocomplete="tel" required>
+                <p class="error" id="error-phone"></p>
+              </div>
+              <div class="field">
+                <label for="cep">CEP</label>
+                <input id="cep" name="cep" inputmode="numeric" autocomplete="postal-code" required>
+                <p class="hint" id="cep-hint">Ao sair do campo, tentamos preencher o endereço.</p>
+                <p class="error" id="error-cep"></p>
+              </div>
+              <div class="field full">
+                <label for="street">Rua</label>
+                <input id="street" name="street" autocomplete="address-line1" required>
+                <p class="error" id="error-street"></p>
+              </div>
+              <div class="field">
+                <label for="number">Número</label>
+                <input id="number" name="number" autocomplete="address-line2" required>
+                <p class="error" id="error-number"></p>
+              </div>
+              <div class="field">
+                <label for="complement">Complemento</label>
+                <input id="complement" name="complement" autocomplete="address-line3">
+              </div>
+              <div class="field">
+                <label for="district">Bairro</label>
+                <input id="district" name="district" required>
+                <p class="error" id="error-district"></p>
+              </div>
+              <div class="field">
+                <label for="city">Cidade</label>
+                <input id="city" name="city" autocomplete="address-level2" required>
+                <p class="error" id="error-city"></p>
+              </div>
+              <div class="field">
+                <label for="state">UF</label>
+                <input id="state" name="state" maxlength="2" autocomplete="address-level1" required>
+                <p class="error" id="error-state"></p>
+              </div>
+              <div class="field">
+                <label for="quantity">Quantidade</label>
+                <input id="quantity" name="quantity" type="number" min="1" max="5" value="1" required>
+                <p class="error" id="error-quantity"></p>
+              </div>
+            </div>
+            <p class="error" id="error-product"></p>
+            <div class="form-actions">
+              <button class="btn btn-primary" id="pay-button" type="submit"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 4.8 10.2a2.5 2.5 0 0 0 0 3.6L12 21l7.2-7.2a2.5 2.5 0 0 0 0-3.6L12 3Z"/></svg>Iniciar pagamento Pix</button>
+              <a class="btn btn-ghost" id="back-link" href="index.html#catalogo">Voltar</a>
+            </div>
+          </form>
+        </section>
+
+        <aside class="summary-card">
+          <p class="eyebrow">Pedido</p>
+          <h2>Resumo</h2>
+          <div class="summary-row"><span>Produto</span><strong id="summary-name"></strong></div>
+          <div class="summary-row"><span>Quantidade</span><strong id="summary-qty"></strong></div>
+          <div class="summary-row"><span>Total</span><strong id="summary-total"></strong></div>
+          <p class="notice">O Pix desta demonstração não pode ser pago. O código gerado é fictício.</p>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>Nexo Informática · checkout de demonstração</p>
+      <p>Nenhum dado real deve ser usado</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/checkout.js?v=gloria"></script>
+  <script type="module" src="js/motion.js?v=gloria"></script>
+</body>
+</html>
