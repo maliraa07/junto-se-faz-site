@@ -1,0 +1,27 @@
+# Variáveis de ambiente locais (nunca versionar segredos)
+.env
+.env.*
+!.env.example
+
+# Dependências e artefatos, caso alguma ferramenta seja adicionada no futuro
+node_modules/
+dist/
+coverage/
+
+# Python (servidor estático local)
+__pycache__/
+*.pyc
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# Logs
+*.log
