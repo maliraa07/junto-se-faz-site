@@ -11,7 +11,7 @@ A pessoa escolhe um produto, preenche os dados, inicia o pagamento e acompanha o
 [![Pagamento](https://img.shields.io/badge/pagamento-mock%20identificado-111111?style=for-the-badge)](#gateway-e-fluxo-de-pagamento)
 [![Testes](https://img.shields.io/badge/testes-11%20passando-2f6bff?style=for-the-badge)](#testes)
 
-[Repositório](https://github.com/maliraa07/junto-se-faz-site) · [Como executar](#como-executar) · [Roteiro de demonstração](#roteiro-de-demonstração) · [Gateway](#gateway-e-fluxo-de-pagamento)
+[Aplicação](https://maliraa07.github.io/junto-se-faz-site/) · [Repositório](https://github.com/maliraa07/junto-se-faz-site) · [Como executar](#como-executar) · [Roteiro de demonstração](#roteiro-de-demonstração) · [Gateway](#gateway-e-fluxo-de-pagamento)
 
 </div>
 
@@ -112,6 +112,8 @@ npm start
 ```
 
 Abra [http://localhost:5500](http://localhost:5500).
+
+A versão publicada fica em [https://maliraa07.github.io/junto-se-faz-site/](https://maliraa07.github.io/junto-se-faz-site/).
 
 Os módulos ES não funcionam abrindo o `index.html` direto pelo disco. Use o servidor local.
 
@@ -258,6 +260,8 @@ A candidata deve conseguir explicar o código, a escolha do mock e o motivo de n
 ## Entrega
 
 Repositório: [https://github.com/maliraa07/junto-se-faz-site](https://github.com/maliraa07/junto-se-faz-site)
+
+Aplicação publicada: [https://maliraa07.github.io/junto-se-faz-site/](https://maliraa07.github.io/junto-se-faz-site/)
 
 O repositório reúne este README, o código-fonte e o histórico de commits. Não publique senhas, tokens ou credenciais.
 
