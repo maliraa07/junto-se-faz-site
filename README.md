@@ -8,20 +8,35 @@ A pessoa escolhe um produto, preenche os dados, inicia o pagamento e acompanha o
 
 [![Front-end](https://img.shields.io/badge/escopo-somente%20front--end-2f6bff?style=for-the-badge)](https://github.com/maliraa07/junto-se-faz-site)
 [![Gateway](https://img.shields.io/badge/gateway-Juntos%20Se%20Faz-111111?style=for-the-badge)](https://www.juntosefaz.com.br/gateway/docs)
-[![Pagamento](https://img.shields.io/badge/pagamento-mock%20identificado-111111?style=for-the-badge)](#gateway-e-fluxo-de-pagamento)
-[![Testes](https://img.shields.io/badge/testes-11%20passando-2f6bff?style=for-the-badge)](#testes)
+[![Pagamento](https://img.shields.io/badge/pagamento-mock%20identificado-111111?style=for-the-badge)](#5-gateway-e-pagamento)
+[![Testes](https://img.shields.io/badge/testes-11%20passando-2f6bff?style=for-the-badge)](#6-testes)
 
-[Aplicação](https://maliraa07.github.io/junto-se-faz-site/) · [Repositório](https://github.com/maliraa07/junto-se-faz-site) · [Como executar](#como-executar) · [Roteiro de demonstração](#roteiro-de-demonstração) · [Gateway](#gateway-e-fluxo-de-pagamento)
+[Aplicação](https://maliraa07.github.io/junto-se-faz-site/) · [Repositório](https://github.com/maliraa07/junto-se-faz-site) · [Como executar](#3-como-executar) · [Roteiro](#7-roteiro-de-demonstração)
 
 </div>
 
 ---
 
-## Sobre o projeto
+## Índice
+
+1. [Sobre o projeto](#1-sobre-o-projeto)
+2. [O que a loja faz](#2-o-que-a-loja-faz)
+3. [Como executar](#3-como-executar)
+4. [Arquitetura](#4-arquitetura)
+5. [Gateway e pagamento](#5-gateway-e-pagamento)
+6. [Testes](#6-testes)
+7. [Roteiro de demonstração](#7-roteiro-de-demonstração)
+8. [Acessibilidade](#8-acessibilidade)
+9. [Uso de inteligência artificial](#9-uso-de-inteligência-artificial)
+10. [Entrega](#10-entrega)
+
+---
+
+## 1. Sobre o projeto
 
 Este repositório foi feito para o desafio técnico de **Desenvolvedor Front-end Júnior**. A proposta pede uma pequena loja ou checkout, com integração de pagamento no navegador, **sem back-end próprio**.
 
-A Nexo Informática resolve isso com uma vitrine de 8 produtos, página de detalhe, checkout validado e uma tela de acompanhamento do Pix. A experiência é de loja real. O pagamento é de demonstração, porque a gateway escolhida não oferece um fluxo seguro só no front-end.
+A Nexo Informática resolve isso com vitrine, sacola, checkout validado e acompanhamento do Pix. A experiência é de loja. O pagamento é de demonstração, porque a gateway escolhida não oferece um fluxo seguro só no front-end.
 
 | | |
 | --- | --- |
@@ -30,14 +45,15 @@ A Nexo Informática resolve isso com uma vitrine de 8 produtos, página de detal
 | **Escopo** | HTML, CSS e JavaScript no navegador |
 | **Gateway estudada** | Juntos Se Faz, ambiente staging |
 | **Pagamento real** | Não acontece. O checkout usa um mock identificado |
+| **Frete** | Grátis no Sul e Sudeste |
 
 ---
 
-## O que a aplicação faz
+## 2. O que a loja faz
 
-- Apresenta a loja, a campanha e a vitrine completa
+- Apresenta campanha, ofertas e vitrine com 8 produtos
 - Navega por Início, Ofertas, Produtos e Pagamento em todas as telas
-- Permite buscar e filtrar produtos por categoria
+- Busca e filtra o catálogo por categoria
 - Abre o detalhe do item, com preço, parcelamento e quantidade
 - Adiciona itens à sacola e leva ao checkout com resumo do pedido
 - Valida nome, e-mail, CPF, telefone, CEP e endereço
@@ -48,51 +64,7 @@ A Nexo Informática resolve isso com uma vitrine de 8 produtos, página de detal
 
 ---
 
-## Tecnologias e arquitetura
-
-A aplicação é estática. Não há framework, bundler, API própria nem banco de dados.
-
-| Camada | Como foi feita |
-| --- | --- |
-| Interface | HTML5 semântico e CSS3 responsivo |
-| Comportamento | JavaScript com módulos ES |
-| Catálogo | `js/products.js` |
-| Validação | `js/validation.js` |
-| Endereço | ViaCEP, em `js/cep.js` |
-| Pedido temporário | `sessionStorage`, em `js/storage.js` |
-| Sacola | `sessionStorage`, em `js/cart.js` |
-| Pagamento | Mock local em `js/gateway/mock-juntosefaz.js` |
-| Testes | `node --test` |
-
-```text
-index.html          vitrine, busca, filtros, campanha e sacola
-produto.html        detalhe do produto
-checkout.html       formulário e início do pagamento
-pagamento.html      retorno visual do Pix de demonstração
-
-css/styles.css      identidade visual da loja
-js/                 regras de tela, validação e mock
-tests/              testes automatizados
-```
-
-```mermaid
-flowchart LR
-  A[Vitrine] --> B[Produto]
-  B --> C[Checkout]
-  C --> D{Campos válidos?}
-  D -- Não --> C
-  D -- Sim --> E[Mock da gateway]
-  E --> F[Pagamento iniciado]
-  F --> G[Cancelado]
-  F --> H[Recusado ou falha]
-  F --> I[Prévia da tela de sucesso]
-```
-
-A interface conversa só com o mock. O ViaCEP é o único serviço externo chamado pelo navegador, e ele não participa do pagamento.
-
----
-
-## Como executar
+## 3. Como executar
 
 ### Pré-requisitos
 
@@ -119,18 +91,11 @@ A versão publicada fica em [https://maliraa07.github.io/junto-se-faz-site/](htt
 
 Os módulos ES não funcionam abrindo o `index.html` direto pelo disco. Use o servidor local.
 
-### Banco de dados
-
-Não se aplica. O catálogo é estático e o pedido fica só na sessão do navegador.
-
----
-
-## Variáveis de ambiente
+### Variáveis de ambiente
 
 O arquivo [`.env.example`](.env.example) existe só como referência. Nenhuma variável é secreta, e o front-end **não lê** esse arquivo, porque não há bundler nem servidor de aplicação.
 
 ```bash
-# referência local, sem segredos
 GATEWAY_DOCS_URL=https://www.juntosefaz.com.br/gateway/docs
 GATEWAY_API_BASE_URL=https://www.juntosefaz.com.br/gateway/api/v1
 PAYMENT_MODE=mock
@@ -138,9 +103,60 @@ PAYMENT_MODE=mock
 
 Não coloque token da Juntos Se Faz no `.env`, no JavaScript ou no repositório.
 
+### O que não se aplica
+
+- **Banco de dados:** o catálogo é estático e o pedido fica só na sessão do navegador.
+- **Swagger e API local:** o desafio pede front-end sem API própria.
+
 ---
 
-## Gateway e fluxo de pagamento
+## 4. Arquitetura
+
+A aplicação é estática. Não há framework, bundler, API própria nem banco de dados.
+
+| Camada | Como foi feita |
+| --- | --- |
+| Interface | HTML5 semântico e CSS3 responsivo |
+| Comportamento | JavaScript com módulos ES |
+| Catálogo | `js/products.js` |
+| Sacola | `sessionStorage`, em `js/cart.js` |
+| Navegação da loja | `js/storefront.js` |
+| Validação | `js/validation.js` |
+| Endereço | ViaCEP, em `js/cep.js` |
+| Pedido temporário | `sessionStorage`, em `js/storage.js` |
+| Pagamento | Mock local em `js/gateway/mock-juntosefaz.js` |
+| Testes | `node --test` |
+
+```text
+index.html          vitrine, busca, filtros, campanha e sacola
+produto.html        detalhe do produto
+checkout.html       formulário e início do pagamento
+pagamento.html      retorno visual do Pix de demonstração
+
+css/styles.css      identidade visual da loja
+js/                 regras de tela, validação e mock
+tests/              testes automatizados
+```
+
+```mermaid
+flowchart LR
+  A[Vitrine] --> B[Produto]
+  B --> C[Sacola]
+  C --> D[Checkout]
+  D --> E{Campos válidos?}
+  E -- Não --> D
+  E -- Sim --> F[Mock da gateway]
+  F --> G[Pagamento iniciado]
+  G --> H[Cancelado]
+  G --> I[Recusado ou falha]
+  G --> J[Prévia da tela de sucesso]
+```
+
+A interface conversa só com o mock. O ViaCEP é o único serviço externo chamado pelo navegador, e ele não participa do pagamento.
+
+---
+
+## 5. Gateway e pagamento
 
 **Gateway escolhida:** [Juntos Se Faz](https://www.juntosefaz.com.br/gateway/docs), ambiente staging.
 
@@ -182,7 +198,7 @@ Pagsmile também foi avaliada. O SDK JavaScript dela ainda depende de `prepay_id
 
 O checkout usa um **mock claramente identificado**:
 
-1. A pessoa escolhe o produto e a quantidade.
+1. A pessoa escolhe o produto e a quantidade, ou monta a sacola.
 2. Preenche nome, e-mail, CPF, telefone e endereço.
 3. A loja valida os campos e mostra erros ao lado de cada input.
 4. O botão entra em carregamento e o mock devolve um pagamento `pending`, no formato parecido com a documentação (`id`, `status`, `pix_code`, `simulated`).
@@ -203,13 +219,7 @@ A tela de sucesso existe apenas como **prévia de layout**. O botão **Pré-visu
 
 ---
 
-## Swagger e API local
-
-Não se aplica. Este desafio pede uma aplicação front-end sem API própria. Não há Swagger UI nem API hospedada.
-
----
-
-## Testes
+## 6. Testes
 
 ```bash
 npm test
@@ -223,7 +233,7 @@ Os 11 testes cobrem:
 
 ---
 
-## Roteiro de demonstração
+## 7. Roteiro de demonstração
 
 1. Abra o catálogo, busque ou filtre, e escolha **Teclado mecânico Nexo K75**.
 2. Vá ao checkout e envie o formulário vazio para ver os erros.
@@ -235,7 +245,7 @@ Os 11 testes cobrem:
 
 ---
 
-## Acessibilidade e experiência
+## 8. Acessibilidade
 
 - Link para pular ao conteúdo
 - Campos com rótulo, erro visível e `aria-invalid`
@@ -246,7 +256,7 @@ Os 11 testes cobrem:
 
 ---
 
-## Uso de inteligência artificial
+## 9. Uso de inteligência artificial
 
 A inteligência artificial foi usada como apoio, com revisão humana do resultado.
 
@@ -255,11 +265,9 @@ A inteligência artificial foi usada como apoio, com revisão humana do resultad
 - **O que foi feito com auxílio:** estrutura das páginas, textos da loja, funções de máscara e validação, estados do pagamento e esta documentação.
 - **Como foi revisado:** a documentação oficial foi conferida; a chamada de outra origem foi testada e falhou por bloqueio de CORS/CORP; o token não foi colocado no código; o fluxo foi percorrido no navegador; os testes automatizados foram executados com `npm test`.
 
-A candidata deve conseguir explicar o código, a escolha do mock e o motivo de não expor o token.
-
 ---
 
-## Entrega
+## 10. Entrega
 
 Repositório: [https://github.com/maliraa07/junto-se-faz-site](https://github.com/maliraa07/junto-se-faz-site)
 
