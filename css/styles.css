@@ -723,15 +723,6 @@ html.booted .boot { display: none; }
   border: 1px solid var(--line);
   padding: 1.35rem 1.25rem 1.4rem;
 }
-.step-icon {
-  width: 42px;
-  height: 42px;
-  display: grid;
-  place-items: center;
-  margin-bottom: 0.9rem;
-  background: rgba(47, 107, 255, 0.14);
-  color: var(--blue-bright);
-}
 .step em {
   font-family: var(--display);
   font-style: normal;
