@@ -83,6 +83,32 @@ categoryBar.addEventListener("click", (event) => {
   const button = event.target.closest("[data-category]");
   if (!button) return;
   setCategory(button.dataset.category);
+  // Abre o catálogo já filtrado pela categoria escolhida.
+  qs("#catalogo").scrollIntoView({ behavior: "smooth" });
+});
+
+// O menu Produtos mostra a vitrine completa, sem filtro anterior.
+document.querySelectorAll('a[href="#catalogo"]').forEach((link) => {
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    query = "";
+    searchInput.value = "";
+    setCategory("Todos");
+    history.replaceState(null, "", "#catalogo");
+    qs("#catalogo").scrollIntoView({ behavior: "smooth" });
+  });
+});
+
+// Início volta ao topo da home.
+document.querySelectorAll('a[href="#inicio"]').forEach((link) => {
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    query = "";
+    searchInput.value = "";
+    setCategory("Todos");
+    history.replaceState(null, "", "#inicio");
+    qs("#inicio")?.scrollIntoView({ behavior: "smooth" });
+  });
 });
 
 // Cards da campanha que levam ao catálogo já filtrado.

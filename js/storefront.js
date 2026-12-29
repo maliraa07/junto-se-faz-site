@@ -91,7 +91,7 @@ function markActiveNav() {
   document.querySelectorAll(".nav a, #nav-panel a").forEach((link) => {
     const href = link.getAttribute("href") || "";
     let active = false;
-    if (href === "index.html" || href === "./" || href === "/") {
+    if (href === "index.html" || href === "./" || href === "/" || href === "#inicio") {
       active = path === "index.html" && (!hash || hash === "#inicio");
     } else if (href.includes("#ofertas")) {
       active = path === "index.html" && hash === "#ofertas";
