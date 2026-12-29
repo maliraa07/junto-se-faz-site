@@ -1,4 +1,4 @@
-import { formatCurrency } from "./products.js?v=loja";
+import { formatCurrency } from "./products.js?v=frete";
 import { formatTimer } from "./format.js";
 import { applyDemoStatus, cancelPayment } from "./gateway/mock-juntosefaz.js";
 import { loadOrder, saveOrder } from "./storage.js";
@@ -50,7 +50,9 @@ function render(current) {
   pill.className = showingSuccessPreview ? "status-pill status-preview" : `status-pill status-${status}`;
   qs("#pix-code").textContent = current.payment.pix_code;
   qs("#pending-box").classList.toggle("hidden", status !== "pending" || showingSuccessPreview);
-  qs("#order-product").textContent = `${current.quantity} × ${current.productName}`;
+  qs("#order-product").textContent = current.productName.includes("×")
+    ? current.productName
+    : `${current.quantity} × ${current.productName}`;
   qs("#order-customer").textContent = current.customer.name;
   qs("#order-total").textContent = formatCurrency(current.amount);
   qs("#order-reference").textContent = current.payment.reference;

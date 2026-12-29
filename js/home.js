@@ -1,6 +1,6 @@
-import { categories, getProductById, products } from "./products.js?v=loja";
-import { renderProductCard } from "./card.js?v=gloria";
-import { qs } from "./ui.js?v=loja";
+import { categories, getProductById, products } from "./products.js?v=frete";
+import { renderProductCard } from "./card.js?v=frete";
+import { qs } from "./ui.js?v=frete";
 
 const grid = qs("#product-grid");
 const featuredGrid = qs("#featured-grid");
@@ -97,6 +97,23 @@ qs("#search-form").addEventListener("submit", (event) => {
   qs("#catalogo").scrollIntoView({ behavior: "smooth" });
 });
 
+const params = new URLSearchParams(window.location.search);
+const initialQuery = params.get("q");
+const initialCategory = params.get("categoria");
+
+if (initialQuery) {
+  query = initialQuery.trim().toLowerCase();
+  searchInput.value = initialQuery;
+}
+
 renderFeatured();
-renderCatalog();
+if (initialCategory && categories.includes(initialCategory)) {
+  setCategory(initialCategory);
+} else {
+  renderCatalog();
+}
 startCountdown();
+
+if (initialQuery || initialCategory) {
+  qs("#catalogo")?.scrollIntoView({ behavior: "smooth" });
+}

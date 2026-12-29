@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#070707">
-  <meta name="description" content="Nexo Informática: periféricos e hardware com checkout Pix em ambiente de demonstração.">
-  <title>Nexo Informática | Loja de tecnologia</title>
+  <meta name="description" content="Nexo Informática: upgrade de setup com periféricos, hardware e ofertas para estudo, trabalho e jogo.">
+  <title>Nexo Informática | Upgrade do seu setup</title>
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=azul">
+  <link rel="stylesheet" href="css/styles.css?v=cores2">
   <script>
     try {
       if (sessionStorage.getItem("nexo-boot") || matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -24,6 +24,14 @@
   <div class="grain" aria-hidden="true"></div>
   <div class="boot" id="boot" aria-hidden="true"><strong>NEXO</strong></div>
 
+  <div class="promo-bar">
+    <div class="wrap promo-inner">
+      <strong>Semana do upgrade</strong>
+      <span>Até 25% OFF · frete grátis no Sul e Sudeste · 10x sem juros</span>
+      <a href="#ofertas">Ver ofertas</a>
+    </div>
+  </div>
+
   <header class="site-header" id="header">
     <div class="wrap header-inner">
       <a class="brand" href="index.html">
@@ -32,8 +40,9 @@
       </a>
       <nav class="nav" aria-label="Principal">
         <a href="index.html">Início</a>
+        <a href="#ofertas">Ofertas</a>
         <a href="#catalogo">Produtos</a>
-        <a href="#como-funciona">Pagamento</a>
+        <a href="pagamento.html" data-nav-payment>Pagamento</a>
       </nav>
       <form class="search-form" id="search-form" role="search">
         <input id="search-input" type="search" placeholder="Buscar teclado, mouse, SSD..." aria-label="Buscar produtos">
@@ -41,45 +50,59 @@
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16.5 21 21"/></svg>
         </button>
       </form>
+      <button class="cart-btn" type="button" data-cart-open aria-label="Abrir sacola">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg>
+        <span data-cart-count>0</span>
+      </button>
+      <button class="nav-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="Abrir menu">
+        <span></span><span></span>
+      </button>
     </div>
   </header>
+
+  <div class="nav-panel" id="nav-panel">
+    <a href="index.html">Início</a>
+    <a href="#ofertas">Ofertas</a>
+    <a href="#catalogo">Produtos</a>
+    <a href="pagamento.html" data-nav-payment>Pagamento</a>
+  </div>
 
   <div class="category-bar">
     <div class="wrap category-inner" id="category-bar" aria-label="Categorias"></div>
   </div>
 
   <main id="conteudo">
-    <section class="hero">
+    <section class="hero" id="inicio">
       <div class="wrap hero-stage">
         <div class="hero-copy reveal">
-          <p class="hero-kicker">Loja de demonstração · setup</p>
-          <h1>O drop do setup começa aqui.</h1>
-          <p class="hero-lead">Periféricos e hardware para estudo, trabalho e jogo. A vitrine é a experiência da loja; o Pix é só demonstração, sem aprovação real.</p>
+          <p class="hero-kicker">Semana do upgrade · setup</p>
+          <h1>Seu setup merece um upgrade.</h1>
+          <p class="hero-lead">Mais velocidade, mais conforto e mais presença nas calls. Escolha o próximo passo do seu espaço de estudo, trabalho ou jogo.</p>
           <div class="hero-actions">
-            <a class="btn" href="#ofertas">Ver o drop</a>
-            <a class="btn btn-ghost" href="#catalogo">Entrar na loja</a>
+            <a class="btn" href="#ofertas">Ver upgrades</a>
+            <a class="btn btn-ghost" href="#catalogo">Explorar a loja</a>
           </div>
           <div class="hero-proof">
-            <span><b>10x</b> no cartão</span>
-            <span><b>Pix</b> no checkout</span>
-            <span><b>8</b> peças na vitrine</span>
+            <span><b>10x</b> sem juros</span>
+            <span class="is-hot"><b>Frete</b> Sul e Sudeste</span>
+            <span><b>8</b> upgrades</span>
           </div>
         </div>
         <aside class="hero-deal reveal">
           <div class="hero-deal-stage">
             <span class="stamp">Oferta<br>relâmpago</span>
             <span class="offtag">19% off</span>
-            <p class="deal-label" style="color:#2f6bff">Destaque da semana</p>
+            <p class="deal-label" style="color:#2f6bff">Upgrade da semana</p>
             <h2>Teclado K75</h2>
-            <p>Switch marrom, ABNT2 e visual de setup limpo.</p>
+            <p>O clique certo para escrever, estudar e jogar com mais precisão.</p>
             <p class="deal-price"><s>R$ 429,90</s> <strong>R$ 349,90</strong></p>
             <div class="countdown" aria-live="polite">
               <span><b id="cd-h">00</b>h</span>
               <span><b id="cd-m">00</b>m</span>
               <span><b id="cd-s">00</b>s</span>
             </div>
-            <a class="btn btn-block" href="checkout.html?id=teclado-k75">Aproveitar agora</a>
-            <a class="deal-link" href="produto.html?id=teclado-k75">Ver detalhes do teclado</a>
+            <a class="btn btn-block" href="checkout.html?id=teclado-k75">Quero este upgrade</a>
+            <a class="deal-link" href="produto.html?id=teclado-k75">Conhecer o teclado</a>
           </div>
         </aside>
       </div>
@@ -88,18 +111,18 @@
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
         <div class="marquee-group">
-          <span>Frete fictício em toda a vitrine <i>✦</i></span>
-          <span>Pix de demonstração <i>✦</i></span>
-          <span>Mock identificado <i>✦</i></span>
-          <span>Sem aprovação real <i>✦</i></span>
-          <span>Use só dados fictícios <i>✦</i></span>
+          <span>Upgrade com até 25% OFF <i>✦</i></span>
+          <span>Frete grátis no Sul e Sudeste <i>✦</i></span>
+          <span>10x sem juros <i>✦</i></span>
+          <span>Setup mais rápido <i>✦</i></span>
+          <span>Mais conforto no dia a dia <i>✦</i></span>
         </div>
         <div class="marquee-group">
-          <span>Frete fictício em toda a vitrine <i>✦</i></span>
-          <span>Pix de demonstração <i>✦</i></span>
-          <span>Mock identificado <i>✦</i></span>
-          <span>Sem aprovação real <i>✦</i></span>
-          <span>Use só dados fictícios <i>✦</i></span>
+          <span>Upgrade com até 25% OFF <i>✦</i></span>
+          <span>Frete grátis no Sul e Sudeste <i>✦</i></span>
+          <span>10x sem juros <i>✦</i></span>
+          <span>Setup mais rápido <i>✦</i></span>
+          <span>Mais conforto no dia a dia <i>✦</i></span>
         </div>
       </div>
     </div>
@@ -109,17 +132,17 @@
         <article class="trust-item reveal">
           <p class="kicker">01</p>
           <strong>Frete grátis</strong>
-          <span>Prazo fictício em toda a vitrine</span>
+          <span>Sul e Sudeste, sem custo de envio</span>
         </article>
         <article class="trust-item reveal">
           <p class="kicker">02</p>
-          <strong>Pague no Pix</strong>
-          <span>Checkout de demonstração, mock identificado</span>
+          <strong>Até 10x</strong>
+          <span>Parcele o setup sem pesar no mês</span>
         </article>
         <article class="trust-item reveal">
           <p class="kicker">03</p>
-          <strong>Compra de teste</strong>
-          <span>Nenhuma cobrança real é criada</span>
+          <strong>Troca fácil</strong>
+          <span>Mais segurança para escolher com calma</span>
         </article>
       </div>
     </section>
@@ -128,8 +151,8 @@
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="section-kicker">Destaques</p>
-            <h2>O drop</h2>
+            <p class="section-kicker">Campanha</p>
+            <h2>Upgrades em destaque</h2>
           </div>
           <a href="#catalogo">Ver todos os produtos</a>
         </div>
@@ -137,12 +160,12 @@
           <a class="campaign-card reveal" href="#catalogo" data-jump-category="Periféricos">
             <p>Home office</p>
             <h3>Teclado + mouse</h3>
-            <span>Montar kit</span>
+            <span>Montar o kit</span>
           </a>
           <a class="campaign-card reveal" href="produto.html?id=ssd-1tb">
-            <p>Upgrade</p>
+            <p>Mais velocidade</p>
             <h3>SSD 1 TB</h3>
-            <span>Ver oferta</span>
+            <span>Acelerar agora</span>
           </a>
           <a class="campaign-card reveal" href="produto.html?id=headset-h1">
             <p>Calls e aulas</p>
@@ -159,7 +182,7 @@
         <div class="section-head">
           <div>
             <p class="section-kicker">Loja</p>
-            <h2>Vitrine</h2>
+            <h2>Escolha seu upgrade</h2>
             <p class="muted" id="result-count"></p>
           </div>
         </div>
@@ -171,29 +194,29 @@
       </div>
     </section>
 
-    <section class="section" style="padding-top:0">
+    <section class="section" id="como-funciona" style="padding-top:0">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="section-kicker">Sacola</p>
-            <h2>Como compra</h2>
+            <p class="section-kicker">Loja</p>
+            <h2>Como comprar</h2>
           </div>
         </div>
         <div class="steps">
           <article class="step reveal">
             <em>01</em>
-            <h3>Escolhe a peça</h3>
-            <p>Busca, filtra ou abre o detalhe. Preço, frete e parcelamento aparecem na vitrine.</p>
+            <h3>Escolha na vitrine</h3>
+            <p>Busque, filtre e abra o produto. Dá para ver o detalhe ou colocar direto na sacola.</p>
           </article>
           <article class="step reveal">
             <em>02</em>
-            <h3>Preenche o checkout</h3>
-            <p>Use dados fictícios. O CEP tenta completar o endereço antes de seguir.</p>
+            <h3>Feche o pedido</h3>
+            <p>No checkout, o CEP completa o endereço. Use só dados fictícios nesta demonstração.</p>
           </article>
           <article class="step reveal">
             <em>03</em>
-            <h3>Inicia o Pix</h3>
-            <p>O mock mostra pendente, cancelado ou falha. A tela de sucesso é só prévia, sem aprovação.</p>
+            <h3>Acompanhe o Pix</h3>
+            <p>A tela mostra o pagamento iniciado, o cancelamento ou a falha. A prévia de sucesso não aprova nada.</p>
           </article>
         </div>
       </div>
@@ -202,45 +225,34 @@
     <section class="section" style="padding-top:0">
       <div class="wrap quote-grid">
         <article class="quote-card reveal">
-          <p>“Comprei o teclado e o mouse para estudar. A loja é clara e o checkout explica cada etapa.”</p>
-          <strong>Marina · avaliação fictícia</strong>
+          <p>“Troquei o teclado e o mouse e o estudo rendeu mais. O setup ficou confortável de verdade.”</p>
+          <strong>Marina · cliente</strong>
         </article>
         <article class="quote-card reveal">
-          <p>“O SSD resolveu o notebook lento. Gostei de ver o preço, o frete e o Pix na mesma tela.”</p>
-          <strong>Caio · avaliação fictícia</strong>
+          <p>“O SSD tirou a lentidão do notebook. Em poucos minutos o computador já estava outro.”</p>
+          <strong>Caio · cliente</strong>
         </article>
         <article class="quote-card reveal">
-          <p>“Uso o headset nas aulas. A página do produto mostra o que vem na caixa sem enrolação.”</p>
-          <strong>Lia · avaliação fictícia</strong>
+          <p>“O headset melhorou as aulas e as calls. Finalmente ouço e falo sem esforço.”</p>
+          <strong>Lia · cliente</strong>
         </article>
       </div>
     </section>
 
-    <section class="cta-band" id="como-funciona">
+    <section class="cta-band">
       <div class="wrap">
         <div>
-          <p class="section-kicker">Pronto para testar</p>
-          <h2>Escolha um produto e inicie o Pix.</h2>
-          <p>O fluxo mostra carregamento, pagamento iniciado, cancelamento ou falha. A tela de sucesso é só uma prévia, sem aprovação real.</p>
+          <p class="section-kicker">Comece agora</p>
+          <h2>O próximo upgrade do seu setup está aqui.</h2>
+          <p>Frete grátis no Sul e Sudeste e parcelamento em até 10x.</p>
         </div>
-        <a class="btn btn-lg" href="#catalogo">Ir para a vitrine</a>
+        <a class="btn btn-lg" href="#catalogo">Ver produtos</a>
       </div>
     </section>
 
     <section class="section">
-      <div class="wrap note-block">
-        <article class="panel reveal">
-          <h2>Como comprar</h2>
-          <ol>
-            <li>Busque ou filtre o produto na vitrine.</li>
-            <li>Abra o detalhe ou vá direto ao checkout.</li>
-            <li>O pagamento mostra carregamento, Pix iniciado, cancelamento ou falha. A tela de sucesso é só uma prévia, sem aprovação.</li>
-          </ol>
-        </article>
-        <article class="panel reveal">
-          <h2>Ambiente de demonstração</h2>
-          <p class="muted">A API da Juntos Se Faz pede um token privado e não oferece SDK nem checkout hospedado para o navegador. Por segurança, esta interface usa um mock identificado. Nenhum pagamento real é criado ou aprovado.</p>
-        </article>
+      <div class="wrap">
+        <p class="demo-note reveal">Ambiente de demonstração: o pagamento usa um mock identificado da Juntos Se Faz. Nenhum Pix real é criado ou aprovado.</p>
       </div>
     </section>
   </main>
@@ -249,17 +261,18 @@
     <div class="wrap footer-grid">
       <div>
         <h2>Nexo Informática</h2>
-        <p>Loja de demonstração para o desafio de front-end.</p>
+        <p>Upgrade de setup para estudo, trabalho e jogo.</p>
       </div>
       <div>
         <h2>Categorias</h2>
-        <a href="#catalogo">Periféricos</a>
-        <a href="#catalogo">Hardware</a>
-        <a href="#catalogo">Áudio</a>
+        <a href="index.html?categoria=Periféricos#catalogo">Periféricos</a>
+        <a href="index.html?categoria=Hardware#catalogo">Hardware</a>
+        <a href="index.html?categoria=Áudio#catalogo">Áudio</a>
+        <a href="index.html?categoria=Acessórios#catalogo">Acessórios</a>
       </div>
       <div>
         <h2>Ajuda</h2>
-        <a href="#como-funciona">Como pagar</a>
+        <a href="pagamento.html">Como pagar</a>
         <p>Use apenas dados fictícios.</p>
       </div>
       <div>
@@ -270,7 +283,18 @@
     </div>
   </footer>
 
-  <script type="module" src="js/home.js?v=gloria"></script>
-  <script type="module" src="js/motion.js?v=gloria"></script>
+  <div class="cart-backdrop" id="cart-backdrop" data-cart-close hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-hidden="true" aria-labelledby="cart-title">
+    <div class="cart-head">
+      <h2 id="cart-title">Sacola</h2>
+      <button class="icon-btn" type="button" data-cart-close aria-label="Fechar sacola">×</button>
+    </div>
+    <div class="cart-body" id="cart-body"></div>
+    <div class="cart-foot" id="cart-foot"></div>
+  </aside>
+
+  <script type="module" src="js/home.js?v=frete"></script>
+  <script type="module" src="js/storefront.js?v=frete"></script>
+  <script type="module" src="js/motion.js?v=frete"></script>
 </body>
 </html>

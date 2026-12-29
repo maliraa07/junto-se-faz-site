@@ -1,7 +1,8 @@
-import { getProductById, formatCurrency, installmentLabel } from "./products.js?v=loja";
+import { getProductById, formatCurrency, installmentLabel } from "./products.js?v=frete";
 import { productArt } from "./art.js?v=icons";
-import { icon } from "./icons.js?v=loja";
-import { qs } from "./ui.js?v=loja";
+import { icon } from "./icons.js?v=frete";
+import { addToCart } from "./cart.js";
+import { qs } from "./ui.js?v=frete";
 
 const params = new URLSearchParams(window.location.search);
 const product = getProductById(params.get("id"));
@@ -37,4 +38,8 @@ if (!product) {
   detail.classList.remove("hidden");
   updateBuyLink();
   quantityInput.addEventListener("input", updateBuyLink);
+  qs("#add-cart-button")?.addEventListener("click", () => {
+    addToCart(product.id, Number(quantityInput.value) || 1);
+    document.querySelector("[data-cart-open]")?.click();
+  });
 }

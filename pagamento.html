@@ -10,11 +10,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=azul">
+  <link rel="stylesheet" href="css/styles.css?v=cores2">
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
   <div class="grain" aria-hidden="true"></div>
+  <div class="promo-bar">
+    <div class="wrap promo-inner">
+      <strong>Semana do upgrade</strong>
+      <span>Até 25% OFF · frete grátis no Sul e Sudeste · 10x sem juros</span>
+      <a href="index.html#ofertas">Ver ofertas</a>
+    </div>
+  </div>
+
   <header class="site-header" id="header">
     <div class="wrap header-inner">
       <a class="brand" href="index.html">
@@ -22,17 +30,33 @@
         Nexo <span class="brand-sub">Informática</span>
       </a>
       <nav class="nav" aria-label="Principal">
-        <a href="index.html#catalogo">Produtos</a>
         <a href="index.html">Início</a>
+        <a href="index.html#ofertas">Ofertas</a>
+        <a href="index.html#catalogo">Produtos</a>
+        <a href="pagamento.html" data-nav-payment>Pagamento</a>
       </nav>
-      <form class="search-form" action="index.html#catalogo" role="search">
+      <form class="search-form" action="index.html" role="search">
         <input type="search" name="q" placeholder="Buscar produtos" aria-label="Buscar produtos">
         <button type="submit" aria-label="Buscar">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16.5 21 21"/></svg>
         </button>
       </form>
+      <button class="cart-btn" type="button" data-cart-open aria-label="Abrir sacola">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg>
+        <span data-cart-count>0</span>
+      </button>
+      <button class="nav-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="Abrir menu">
+        <span></span><span></span>
+      </button>
     </div>
   </header>
+
+  <div class="nav-panel" id="nav-panel">
+    <a href="index.html">Início</a>
+    <a href="index.html#ofertas">Ofertas</a>
+    <a href="index.html#catalogo">Produtos</a>
+    <a href="pagamento.html" data-nav-payment>Pagamento</a>
+  </div>
 
   <main id="conteudo" class="section">
     <div class="wrap">
@@ -101,7 +125,18 @@
     </div>
   </footer>
 
-  <script type="module" src="js/payment.js?v=gloria"></script>
-  <script type="module" src="js/motion.js?v=gloria"></script>
+  <div class="cart-backdrop" id="cart-backdrop" data-cart-close hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-hidden="true" aria-labelledby="cart-title">
+    <div class="cart-head">
+      <h2 id="cart-title">Sacola</h2>
+      <button class="icon-btn" type="button" data-cart-close aria-label="Fechar sacola">×</button>
+    </div>
+    <div class="cart-body" id="cart-body"></div>
+    <div class="cart-foot" id="cart-foot"></div>
+  </aside>
+
+  <script type="module" src="js/payment.js?v=frete"></script>
+  <script type="module" src="js/storefront.js?v=frete"></script>
+  <script type="module" src="js/motion.js?v=frete"></script>
 </body>
 </html>

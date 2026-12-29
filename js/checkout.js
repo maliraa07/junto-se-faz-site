@@ -1,9 +1,10 @@
-import { getProductById, formatCurrency } from "./products.js?v=loja";
+import { getProductById, formatCurrency } from "./products.js?v=frete";
 import { formatCep, formatCpf, formatPhone } from "./format.js";
 import { validateCheckout } from "./validation.js";
 import { lookupCep } from "./cep.js";
 import { createPayment } from "./gateway/mock-juntosefaz.js";
 import { saveOrder } from "./storage.js";
+import { cartLines, cartTotal, clearCart } from "./cart.js";
 import {
   announce,
   clearFieldErrors,
@@ -14,7 +15,9 @@ import {
 } from "./ui.js";
 
 const params = new URLSearchParams(window.location.search);
-const product = getProductById(params.get("id"));
+const cartMode = params.get("cart") === "1";
+const lines = cartMode ? cartLines() : [];
+const product = cartMode ? lines[0]?.product ?? null : getProductById(params.get("id"));
 const initialQuantity = Number(params.get("q")) || 1;
 const form = qs("#checkout-form");
 const view = qs("#checkout-view");
@@ -22,6 +25,14 @@ const missing = qs("#checkout-missing");
 const payButton = qs("#pay-button");
 
 function updateSummary() {
+  if (cartMode) {
+    const current = cartLines();
+    qs("#summary-name").textContent = current.map((line) => `${line.qty} × ${line.product.name}`).join(", ");
+    qs("#summary-qty").textContent = String(current.reduce((total, line) => total + line.qty, 0));
+    qs("#summary-total").textContent = formatCurrency(cartTotal());
+    return;
+  }
+
   const quantity = Number(qs("#quantity").value) || 1;
   qs("#summary-name").textContent = product.name;
   qs("#summary-qty").textContent = String(quantity);
@@ -66,8 +77,9 @@ if (!product) {
   missing.classList.remove("hidden");
 } else {
   view.classList.remove("hidden");
-  qs("#quantity").value = String(Math.min(5, Math.max(1, initialQuantity)));
-  qs("#back-link").href = `produto.html?id=${product.id}`;
+  qs("#quantity").value = String(Math.min(5, Math.max(1, cartMode ? lines[0].qty : initialQuantity)));
+  if (cartMode) qs("#quantity").closest(".field").hidden = true;
+  qs("#back-link").href = cartMode ? "index.html#catalogo" : `produto.html?id=${product.id}`;
   updateSummary();
   bindMasks();
   qs("#quantity").addEventListener("input", updateSummary);
@@ -80,6 +92,7 @@ if (!product) {
     qs("#page-banner").hidden = true;
 
     const formData = Object.fromEntries(new FormData(form).entries());
+    if (cartMode) formData.quantity = "1";
     const result = validateCheckout(formData, product);
 
     if (!result.valid) {
@@ -95,25 +108,30 @@ if (!product) {
     announce("Iniciando o pagamento de demonstração.");
 
     try {
-      const amount = Number((product.price * result.values.quantity).toFixed(2));
+      const currentLines = cartMode ? cartLines() : [{ product, qty: result.values.quantity, lineTotal: product.price * result.values.quantity }];
+      const amount = Number(currentLines.reduce((total, line) => total + line.lineTotal, 0).toFixed(2));
+      const quantity = currentLines.reduce((total, line) => total + line.qty, 0);
+      const productName = currentLines.map((line) => `${line.qty} × ${line.product.name}`).join(", ");
       const payment = await createPayment({
         amount,
         reference: `nexo-${product.id}-${Date.now()}`,
         name: result.values.name,
         email: result.values.email,
-        description: `${result.values.quantity} × ${product.name}`,
+        description: productName,
       });
 
       saveOrder({
         productId: product.id,
-        productName: product.name,
+        productName,
         unitPrice: product.price,
-        quantity: result.values.quantity,
+        quantity,
         amount,
+        items: currentLines.map((line) => ({ id: line.product.id, name: line.product.name, qty: line.qty })),
         customer: result.values,
         payment,
         expiresAt: Date.now() + 15 * 60 * 1000,
       });
+      if (cartMode) clearCart();
 
       window.location.href = "pagamento.html";
     } catch (error) {

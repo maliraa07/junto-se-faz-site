@@ -36,9 +36,10 @@ A Nexo Informática resolve isso com uma vitrine de 8 produtos, página de detal
 ## O que a aplicação faz
 
 - Apresenta a loja, a campanha e a vitrine completa
+- Navega por Início, Ofertas, Produtos e Pagamento em todas as telas
 - Permite buscar e filtrar produtos por categoria
 - Abre o detalhe do item, com preço, parcelamento e quantidade
-- Leva ao checkout com resumo do pedido
+- Adiciona itens à sacola e leva ao checkout com resumo do pedido
 - Valida nome, e-mail, CPF, telefone, CEP e endereço
 - Completa rua, bairro, cidade e UF pelo ViaCEP
 - Mostra carregamento ao iniciar o pagamento
@@ -59,11 +60,12 @@ A aplicação é estática. Não há framework, bundler, API própria nem banco 
 | Validação | `js/validation.js` |
 | Endereço | ViaCEP, em `js/cep.js` |
 | Pedido temporário | `sessionStorage`, em `js/storage.js` |
+| Sacola | `sessionStorage`, em `js/cart.js` |
 | Pagamento | Mock local em `js/gateway/mock-juntosefaz.js` |
 | Testes | `node --test` |
 
 ```text
-index.html          vitrine, busca, filtros e campanha
+index.html          vitrine, busca, filtros, campanha e sacola
 produto.html        detalhe do produto
 checkout.html       formulário e início do pagamento
 pagamento.html      retorno visual do Pix de demonstração
