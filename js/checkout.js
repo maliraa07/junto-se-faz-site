@@ -14,6 +14,7 @@ import {
   showBanner,
 } from "./ui.js";
 
+// Checkout: checkout.html?id=... para um produto, ou checkout.html?cart=1 para a sacola.
 const params = new URLSearchParams(window.location.search);
 const cartMode = params.get("cart") === "1";
 const lines = cartMode ? cartLines() : [];
@@ -24,6 +25,7 @@ const view = qs("#checkout-view");
 const missing = qs("#checkout-missing");
 const payButton = qs("#pay-button");
 
+// Atualiza nome, quantidade e total no resumo lateral.
 function updateSummary() {
   if (cartMode) {
     const current = cartLines();
@@ -39,6 +41,7 @@ function updateSummary() {
   qs("#summary-total").textContent = formatCurrency(product.price * quantity);
 }
 
+// Aplica máscaras enquanto a pessoa digita.
 function bindMasks() {
   qs("#cpf").addEventListener("input", (event) => {
     event.target.value = formatCpf(event.target.value);
@@ -54,6 +57,7 @@ function bindMasks() {
   });
 }
 
+// Ao sair do CEP, tenta completar o endereço pelo ViaCEP.
 async function fillAddressFromCep() {
   const cep = qs("#cep").value;
   qs("#cep-hint").textContent = "Consultando CEP...";
@@ -74,6 +78,7 @@ async function fillAddressFromCep() {
 }
 
 if (!product) {
+  // Sem produto e sem sacola, o checkout não pode começar.
   missing.classList.remove("hidden");
 } else {
   view.classList.remove("hidden");
@@ -92,6 +97,7 @@ if (!product) {
     qs("#page-banner").hidden = true;
 
     const formData = Object.fromEntries(new FormData(form).entries());
+    // No modo sacola a quantidade já está nos itens, então a validação usa 1.
     if (cartMode) formData.quantity = "1";
     const result = validateCheckout(formData, product);
 
@@ -112,6 +118,7 @@ if (!product) {
       const amount = Number(currentLines.reduce((total, line) => total + line.lineTotal, 0).toFixed(2));
       const quantity = currentLines.reduce((total, line) => total + line.qty, 0);
       const productName = currentLines.map((line) => `${line.qty} × ${line.product.name}`).join(", ");
+      // Chama o mock, não a API real da Juntos Se Faz.
       const payment = await createPayment({
         amount,
         reference: `nexo-${product.id}-${Date.now()}`,

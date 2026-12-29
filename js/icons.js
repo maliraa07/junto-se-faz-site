@@ -1,3 +1,4 @@
+// Ícones SVG usados na interface: busca, frete, estrela, Pix e outros.
 const paths = {
   grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
   card: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/>',
@@ -17,6 +18,7 @@ const paths = {
   star: '<path d="m12 3 2.6 5.4 6 .9-4.3 4.2 1 5.9L12 16.8 6.7 19.4l1-5.9L3.4 9.3l6-.9z"/>',
 };
 
+// Devolve o SVG pelo nome. Se o nome não existir, usa o ícone de destaque.
 export function icon(name, className = "icon") {
   const content = paths[name] ?? paths.spark;
   return `<svg class="${className}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${content}</svg>`;

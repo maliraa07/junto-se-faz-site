@@ -1,5 +1,7 @@
+// Texto único de frete usado em todos os produtos.
 export const SHIPPING_LABEL = "Frete grátis no Sul e Sudeste";
 
+// Catálogo estático da loja. Não há banco de dados.
 export const products = [
   {
     id: "teclado-k75",
@@ -131,12 +133,15 @@ export const products = [
   },
 ];
 
+// Monta a lista de filtros a partir das categorias do catálogo.
 export const categories = ["Todos", ...new Set(products.map((product) => product.category))];
 
+// Busca um produto pelo id da URL. Se não existir, devolve null.
 export function getProductById(id) {
   return products.find((product) => product.id === id) ?? null;
 }
 
+// Formata o preço no padrão brasileiro, como R$ 349,90.
 export function formatCurrency(value) {
   return new Intl.NumberFormat("pt-BR", {
     style: "currency",
@@ -144,6 +149,7 @@ export function formatCurrency(value) {
   }).format(value);
 }
 
+// Monta o texto de parcelamento em 10 vezes sem juros.
 export function installmentLabel(price) {
   return `em 10x ${formatCurrency(price / 10)} sem juros`;
 }

@@ -2,6 +2,7 @@ import { formatCurrency, installmentLabel } from "./products.js?v=frete";
 import { productArt } from "./art.js?v=icons";
 import { icon } from "./icons.js?v=frete";
 
+// Monta o HTML de um card da vitrine.
 export function renderProductCard(product) {
   const discount = product.oldPrice
     ? Math.round((1 - product.price / product.oldPrice) * 100)

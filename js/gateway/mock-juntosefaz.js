@@ -9,17 +9,20 @@ import { config } from "../config.js";
  * a API real e sem devolver status de aprovação.
  */
 
+// Espera um pouco para a interface mostrar o estado de carregamento.
 function wait(ms) {
   return new Promise((resolve) => {
     setTimeout(resolve, ms);
   });
 }
 
+// Gera um id fictício, parecido com o de um pagamento.
 function createId() {
   const hex = crypto.getRandomValues(new Uint8Array(8));
   return `payments_mock_${Array.from(hex, (byte) => byte.toString(16).padStart(2, "0")).join("")}`;
 }
 
+// Monta a resposta no formato parecido com a documentação, sempre marcada como mock.
 function buildPayment(payload, status) {
   const id = payload.id ?? createId();
   return {
@@ -36,7 +39,7 @@ function buildPayment(payload, status) {
     environment: "mock",
     simulated: true,
     mock: true,
-    approvalSimulated: false,
+    approvalSimulated: false, // o mock nunca aprova um pagamento
     created_at: payload.created_at ?? new Date().toISOString(),
     pix_code: `MOCK_PIX_NOT_PAYABLE_${id}`,
     notice:
@@ -44,6 +47,7 @@ function buildPayment(payload, status) {
   };
 }
 
+// Recusa valor zerado ou inválido, no mesmo espírito de um 422 da API.
 function assertAmount(amount) {
   if (!Number.isFinite(amount) || amount <= 0) {
     const error = new Error("invalid_amount");
@@ -53,17 +57,20 @@ function assertAmount(amount) {
   }
 }
 
+// Cria um pagamento pendente. Não chama a API real.
 export async function createPayment(payload) {
   await wait(config.mockDelayMs);
   assertAmount(payload.amount);
   return buildPayment(payload, "pending");
 }
 
+// Cancela o pagamento de demonstração.
 export async function cancelPayment(payment) {
   await wait(config.mockDelayMs);
   return buildPayment(payment, "cancelled");
 }
 
+// Troca o status só para exercitar a interface. Aprovação é recusada de propósito.
 export async function applyDemoStatus(payment, status) {
   await wait(400);
   const allowed = ["declined", "failed", "cancelled", "pending"];
@@ -80,6 +87,7 @@ export async function applyDemoStatus(payment, status) {
   return buildPayment(payment, status);
 }
 
+// Texto usado nos testes e na documentação do motivo do mock.
 export function getGatewayLimitations() {
   return {
     mode: "mock",

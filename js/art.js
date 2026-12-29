@@ -1,3 +1,4 @@
+// Desenhos dos produtos. Cada item do catálogo aponta para um motif.
 const paths = {
   keyboard:
     '<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6"/>',
@@ -17,6 +18,7 @@ const paths = {
     '<rect x="4" y="4" width="16" height="10" rx="1.5"/><path d="M8 20h8M12 14v6"/>',
 };
 
+// Monta o ícone grande do card e da página de produto.
 export function productArt(motif) {
   const content = paths[motif] ?? paths.keyboard;
   return `

@@ -1,10 +1,13 @@
 import { onlyDigits } from "./format.js";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// Exige nome e sobrenome, só com letras.
 const NAME_PATTERN = /^[A-Za-zÀ-ÿ]+(?:[ '\-][A-Za-zÀ-ÿ]+)+$/;
 
+// Valida o CPF pelos dois dígitos verificadores.
 export function isValidCpf(value) {
   const cpf = onlyDigits(value);
+  // Recusa tamanho errado e sequências como 111.111.111-11.
   if (cpf.length !== 11 || /^(\d)\1{10}$/.test(cpf)) {
     return false;
   }
@@ -22,6 +25,7 @@ export function isValidCpf(value) {
   return first === Number(cpf[9]) && second === Number(cpf[10]);
 }
 
+// Valida o checkout antes de chamar o mock. Se houver erro, o pagamento não começa.
 export function validateCheckout(fields, product) {
   const errors = {};
   const name = String(fields.name ?? "").trim();

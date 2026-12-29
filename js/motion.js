@@ -1,3 +1,4 @@
+// Animações da loja: abertura, cabeçalho e revelação ao rolar.
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function markReady() {
@@ -7,6 +8,7 @@ function markReady() {
   }
 }
 
+// Mostra a abertura NEXO só na primeira visita da sessão.
 function runBoot() {
   const boot = document.querySelector("#boot");
   if (!boot) return;
@@ -24,6 +26,7 @@ function runBoot() {
   window.setTimeout(() => boot.remove(), 2200);
 }
 
+// Destaca a borda do cabeçalho depois que a página rola.
 function watchHeader() {
   const header = document.querySelector(".site-header");
   if (!header) return;
@@ -36,6 +39,7 @@ function watchHeader() {
   window.addEventListener("scroll", update, { passive: true });
 }
 
+// Revela cards e blocos quando entram na tela.
 function revealOnScroll() {
   const items = [...document.querySelectorAll(".reveal:not(.is-visible)")];
   if (!items.length) return;
@@ -68,6 +72,7 @@ function revealOnScroll() {
     observer.observe(item);
   });
 
+  // Garante que nada fique invisível se o observer falhar.
   window.setTimeout(() => {
     document.querySelectorAll(".reveal:not(.is-visible)").forEach(show);
   }, 1200);
@@ -78,4 +83,5 @@ runBoot();
 watchHeader();
 revealOnScroll();
 
+// A vitrine dispara esse evento depois de redesenhar os cards.
 document.addEventListener("nexo:reveal", revealOnScroll);

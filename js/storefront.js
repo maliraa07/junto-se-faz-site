@@ -2,12 +2,15 @@ import { formatCurrency } from "./products.js?v=frete";
 import { addToCart, cartCount, cartLines, cartTotal, setCartQty } from "./cart.js";
 import { loadOrder } from "./storage.js";
 
+// Comportamento comum a todas as páginas: menu, sacola e item ativo.
+
 function paintCartCount() {
   document.querySelectorAll("[data-cart-count]").forEach((node) => {
     node.textContent = String(cartCount());
   });
 }
 
+// Desenha os itens da sacola ou o estado vazio.
 function paintCartDrawer() {
   const body = document.querySelector("#cart-body");
   const foot = document.querySelector("#cart-foot");
@@ -71,6 +74,7 @@ function closeMenu() {
   document.querySelector("[data-menu-toggle]")?.setAttribute("aria-expanded", "false");
 }
 
+// Abre ou fecha o menu do celular.
 function toggleMenu() {
   const panel = document.querySelector("#nav-panel");
   const button = document.querySelector("[data-menu-toggle]");
@@ -80,6 +84,7 @@ function toggleMenu() {
   button.setAttribute("aria-expanded", String(open));
 }
 
+// Marca no menu a página ou a seção atual.
 function markActiveNav() {
   const path = location.pathname.split("/").pop() || "index.html";
   const hash = location.hash;
@@ -140,6 +145,7 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
+// Quando a sacola muda, atualiza o número no cabeçalho e o painel.
 document.addEventListener("nexo:cart", () => {
   paintCartCount();
   paintCartDrawer();

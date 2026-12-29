@@ -1,3 +1,4 @@
+/* Paleta e medidas da loja: preto, branco, azul, com amarelo e vermelho só nos destaques. */
 :root {
   --bg: #05070c;
   --bg-2: #0b1220;
@@ -103,6 +104,7 @@ html.booted .boot { display: none; }
   margin: 0 auto;
 }
 
+/* Faixa de campanha no topo de todas as páginas. */
 .promo-bar {
   background: #0b1220;
   color: var(--ink);
@@ -125,6 +127,7 @@ html.booted .boot { display: none; }
   padding: 0.2rem 0.55rem;
 }
 
+/* Cabeçalho fixo com menu, busca e sacola. */
 .site-header {
   position: sticky;
   top: 0;
@@ -285,6 +288,7 @@ html.booted .boot { display: none; }
   border-color: var(--blue);
 }
 
+/* Área principal da home, com texto e oferta relâmpago. */
 .hero {
   position: relative;
   padding: 2.2rem 0 0;
@@ -562,6 +566,7 @@ html.booted .boot { display: none; }
 .trust-item strong { font-size: 1.05rem; font-weight: 500; }
 .trust-item span { color: var(--muted); }
 
+/* Card padronizado da vitrine. */
 .product-card {
   background: var(--paper);
   color: #161616;
@@ -969,6 +974,7 @@ html.motion-on .reveal.is-visible { opacity: 1; transform: none; }
   background: rgba(0, 0, 0, 0.62);
   z-index: 80;
 }
+/* Painel lateral da sacola. */
 .cart-drawer {
   position: fixed;
   top: 0;

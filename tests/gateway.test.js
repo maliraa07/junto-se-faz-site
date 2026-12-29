@@ -2,6 +2,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { applyDemoStatus, createPayment, getGatewayLimitations } from "../js/gateway/mock-juntosefaz.js";
 
+// Garante que o mock explica a limitação, cria pending e nunca aprova.
 describe("mock da Juntos Se Faz", () => {
   it("explica por que o fluxo real não roda no navegador", () => {
     const limitations = getGatewayLimitations();

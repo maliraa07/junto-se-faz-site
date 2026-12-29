@@ -1,3 +1,4 @@
+// Atalho para buscar um elemento na página.
 export function qs(selector, root = document) {
   return root.querySelector(selector);
 }
@@ -7,6 +8,7 @@ export function setText(selector, value) {
   if (element) element.textContent = value;
 }
 
+// Mostra um aviso no topo do checkout ou do pagamento.
 export function showBanner(message, tone = "notice") {
   const banner = qs("#page-banner");
   if (!banner) return;
@@ -15,6 +17,7 @@ export function showBanner(message, tone = "notice") {
   banner.textContent = message;
 }
 
+// Marca o campo como inválido e escreve a mensagem ao lado do input.
 export function setFieldError(fieldName, message) {
   const input = qs(`[name="${fieldName}"]`);
   const error = qs(`#error-${fieldName}`);
@@ -26,6 +29,7 @@ export function setFieldError(fieldName, message) {
   }
 }
 
+// Limpa os erros antes de uma nova tentativa de envio.
 export function clearFieldErrors(form) {
   form.querySelectorAll("[aria-invalid]").forEach((input) => {
     input.setAttribute("aria-invalid", "false");
@@ -35,11 +39,13 @@ export function clearFieldErrors(form) {
   });
 }
 
+// Anuncia mudanças para leitores de tela pela região aria-live.
 export function announce(message) {
   const live = qs("#live-region");
   if (live) live.textContent = message;
 }
 
+// Coloca o botão em carregamento e depois devolve o texto original.
 export function setBusy(button, busy, busyLabel) {
   if (!button) return;
   if (busy) {

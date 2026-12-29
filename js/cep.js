@@ -1,5 +1,7 @@
 import { onlyDigits } from "./format.js";
 
+// Consulta o ViaCEP e devolve rua, bairro, cidade e UF.
+// Esse é o único serviço externo chamado pelo navegador. Ele não participa do pagamento.
 export async function lookupCep(cep) {
   const digits = onlyDigits(cep);
   if (digits.length !== 8) {
@@ -16,6 +18,7 @@ export async function lookupCep(cep) {
   }
 
   const data = await response.json();
+  // O ViaCEP responde { erro: true } quando o CEP não existe.
   if (data.erro) {
     const error = new Error("CEP não encontrado.");
     error.code = "cep_not_found";

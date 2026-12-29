@@ -19,6 +19,7 @@ const validFields = {
   quantity: "1",
 };
 
+// Testa a regra dos dígitos verificadores do CPF.
 describe("isValidCpf", () => {
   it("aceita um CPF com dígitos verificadores corretos", () => {
     assert.equal(isValidCpf("529.982.247-25"), true);
@@ -30,6 +31,7 @@ describe("isValidCpf", () => {
   });
 });
 
+// Testa o checkout: pedido válido, campos vazios e quantidade fora do limite.
 describe("validateCheckout", () => {
   it("aceita um pedido completo e válido", () => {
     const result = validateCheckout(validFields, product);

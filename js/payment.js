@@ -4,6 +4,7 @@ import { applyDemoStatus, cancelPayment } from "./gateway/mock-juntosefaz.js";
 import { loadOrder, saveOrder } from "./storage.js";
 import { announce, qs, setBusy } from "./ui.js";
 
+// Textos de cada estado mostrado na tela. Nenhum deles representa aprovação real.
 const STATUS_VIEW = {
   pending: {
     title: "Pagamento iniciado",
@@ -39,6 +40,7 @@ const missing = qs("#payment-missing");
 let timerId = null;
 let showingSuccessPreview = false;
 
+// Atualiza título, Pix, resumo e status na tela.
 function render(current) {
   const status = current.payment.status;
   const viewCopy = showingSuccessPreview ? SUCCESS_PREVIEW : (STATUS_VIEW[status] ?? STATUS_VIEW.failed);
@@ -61,6 +63,7 @@ function render(current) {
   announce(viewCopy.title);
 }
 
+// Conta o tempo restante. Se zerar com o Pix ainda pendente, o mock marca falha.
 function startTimer(current) {
   const timer = qs("#timer");
   const tick = () => {
@@ -83,6 +86,7 @@ function startTimer(current) {
 if (!currentOrder?.payment) {
   missing.classList.remove("hidden");
 } else {
+  // Segurança extra: se alguém gravar approved na sessão, a tela volta para pending.
   if (currentOrder.payment.status === "approved") {
     currentOrder = {
       ...currentOrder,
@@ -116,6 +120,7 @@ if (!currentOrder?.payment) {
     setBusy(button, false);
   });
 
+  // Só troca o visual. O status do mock continua o mesmo.
   qs("#preview-success").addEventListener("click", () => {
     showingSuccessPreview = true;
     render(currentOrder);

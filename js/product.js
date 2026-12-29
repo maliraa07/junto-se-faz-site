@@ -4,6 +4,7 @@ import { icon } from "./icons.js?v=frete";
 import { addToCart } from "./cart.js";
 import { qs } from "./ui.js?v=frete";
 
+// Página de detalhe. O id vem da URL, por exemplo produto.html?id=teclado-k75.
 const params = new URLSearchParams(window.location.search);
 const product = getProductById(params.get("id"));
 const detail = qs("#product-detail");
@@ -11,12 +12,14 @@ const missing = qs("#product-missing");
 const quantityInput = qs("#quantity");
 const buyLink = qs("#buy-link");
 
+// Atualiza o link de compra quando a quantidade muda.
 function updateBuyLink() {
   const quantity = Number(quantityInput.value) || 1;
   buyLink.href = `checkout.html?id=${product.id}&q=${quantity}`;
 }
 
 if (!product) {
+  // Id inválido: mostra o aviso e esconde o detalhe.
   missing.classList.remove("hidden");
 } else {
   document.title = `${product.name} | Nexo Informática`;
@@ -38,6 +41,7 @@ if (!product) {
   detail.classList.remove("hidden");
   updateBuyLink();
   quantityInput.addEventListener("input", updateBuyLink);
+  // Adiciona à sacola e abre o painel lateral.
   qs("#add-cart-button")?.addEventListener("click", () => {
     addToCart(product.id, Number(quantityInput.value) || 1);
     document.querySelector("[data-cart-open]")?.click();

@@ -2,6 +2,8 @@ import { categories, getProductById, products } from "./products.js?v=frete";
 import { renderProductCard } from "./card.js?v=frete";
 import { qs } from "./ui.js?v=frete";
 
+// Página inicial: vitrine, busca, filtros e contagem da oferta.
+
 const grid = qs("#product-grid");
 const featuredGrid = qs("#featured-grid");
 const searchInput = qs("#search-input");
@@ -12,6 +14,7 @@ const emptyState = qs("#empty-state");
 let activeCategory = "Todos";
 let query = "";
 
+// Filtra por categoria e pelo texto digitado na busca.
 function filteredProducts() {
   return products.filter((product) => {
     const matchesCategory = activeCategory === "Todos" || product.category === activeCategory;
@@ -20,6 +23,7 @@ function filteredProducts() {
   });
 }
 
+// Troca a categoria ativa e redesenha a vitrine.
 function setCategory(category) {
   activeCategory = category;
   categoryBar.querySelectorAll(".chip").forEach((chip) => {
@@ -28,6 +32,7 @@ function setCategory(category) {
   renderCatalog();
 }
 
+// Desenha os cards filtrados e mostra o estado vazio quando não há resultado.
 function renderCatalog() {
   const list = filteredProducts();
   grid.innerHTML = list.map(renderProductCard).join("");
@@ -36,6 +41,7 @@ function renderCatalog() {
   document.dispatchEvent(new Event("nexo:reveal"));
 }
 
+// Mostra os três produtos da campanha.
 function renderFeatured() {
   const featured = ["teclado-k75", "ssd-1tb", "monitor-24"]
     .map(getProductById)
@@ -43,6 +49,7 @@ function renderFeatured() {
   featuredGrid.innerHTML = featured.map(renderProductCard).join("");
 }
 
+// Conta o tempo até o fim do dia para a oferta relâmpago.
 function startCountdown() {
   const end = new Date();
   end.setHours(23, 59, 59, 999);
@@ -61,6 +68,7 @@ function startCountdown() {
   window.setInterval(tick, 1000);
 }
 
+// Cria os botões de categoria.
 categoryBar.innerHTML = categories
   .map(
     (category) => `
@@ -77,6 +85,7 @@ categoryBar.addEventListener("click", (event) => {
   setCategory(button.dataset.category);
 });
 
+// Cards da campanha que levam ao catálogo já filtrado.
 document.querySelectorAll("[data-jump-category]").forEach((link) => {
   link.addEventListener("click", (event) => {
     event.preventDefault();
@@ -85,6 +94,7 @@ document.querySelectorAll("[data-jump-category]").forEach((link) => {
   });
 });
 
+// A busca filtra enquanto a pessoa digita.
 searchInput.addEventListener("input", () => {
   query = searchInput.value.trim().toLowerCase();
   renderCatalog();
@@ -97,6 +107,7 @@ qs("#search-form").addEventListener("submit", (event) => {
   qs("#catalogo").scrollIntoView({ behavior: "smooth" });
 });
 
+// Lê busca e categoria vindas de outras páginas, como produto.html? e o rodapé.
 const params = new URLSearchParams(window.location.search);
 const initialQuery = params.get("q");
 const initialCategory = params.get("categoria");
