@@ -493,6 +493,7 @@ html.booted .boot { display: none; }
   margin-bottom: 1.5rem;
 }
 .section-head h2 { font-size: clamp(3rem, 7vw, 5.2rem); }
+.section-lead { color: var(--muted); margin-top: 0.35rem; max-width: 36rem; }
 
 .campaign-grid,
 .featured-grid,
@@ -717,7 +718,20 @@ html.booted .boot { display: none; }
 
 .icon { width: 18px; height: 18px; flex: 0 0 auto; }
 
-.step { border-top: 1px solid var(--line); padding-top: 1rem; }
+.step {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  padding: 1.35rem 1.25rem 1.4rem;
+}
+.step-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 0.9rem;
+  background: rgba(47, 107, 255, 0.14);
+  color: var(--blue-bright);
+}
 .step em {
   font-family: var(--display);
   font-style: normal;
@@ -730,16 +744,32 @@ html.booted .boot { display: none; }
 .step p { color: var(--muted); }
 
 .quote-card {
+  background: var(--bg-2);
   border: 1px solid var(--line);
-  padding: 1.3rem;
+  padding: 1.35rem 1.3rem 1.25rem;
 }
-.quote-card p {
+.quote-stars {
+  color: var(--yellow);
+  letter-spacing: 0.12em;
+  font-size: 0.95rem;
+  margin-bottom: 0.7rem;
+}
+.quote-card p:not(.quote-stars) {
   font-family: var(--serif);
   font-style: italic;
   font-size: 1.35rem;
   line-height: 1.3;
-  margin-bottom: 0.8rem;
+  margin-bottom: 0.9rem;
 }
+.quote-card strong { display: block; }
+.quote-card span { color: var(--muted); font-size: 0.86rem; }
+
+.reviews-band {
+  background: #08101c;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.reviews-band .quote-card { background: #05070c; }
 
 .cta-band,
 .band {
@@ -1017,6 +1047,7 @@ html.motion-on .reveal.is-visible { opacity: 1; transform: none; }
   .product-grid,
   .campaign-grid,
   .cats { grid-template-columns: 1fr 1fr; }
+  .section-head { flex-direction: column; align-items: flex-start; }
   .header-inner { flex-wrap: wrap; height: auto; padding: 0.7rem 0; }
   .site-header { height: auto; }
   .search-form { max-width: none; width: 100%; margin-left: 0; order: 3; }

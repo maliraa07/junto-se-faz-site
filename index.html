@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=cores2">
+  <link rel="stylesheet" href="css/styles.css?v=feedback">
   <script>
     try {
       if (sessionStorage.getItem("nexo-boot") || matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -197,48 +197,74 @@
       </div>
     </section>
 
-    <section class="section" id="como-funciona" style="padding-top:0">
+    <section class="section reviews-band" id="avaliacoes">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="section-kicker">Loja</p>
-            <h2>Como comprar</h2>
+            <p class="section-kicker">Avaliações</p>
+            <h2>Quem já fez o upgrade</h2>
+            <p class="section-lead">Relatos de quem montou o setup para estudo, trabalho e jogo.</p>
           </div>
         </div>
-        <div class="steps">
-          <article class="step reveal">
-            <em>01</em>
-            <h3>Escolha na vitrine</h3>
-            <p>Busque, filtre e abra o produto. Dá para ver o detalhe ou colocar direto na sacola.</p>
+        <div class="quote-grid">
+          <article class="quote-card reveal">
+            <p class="quote-stars" aria-label="5 de 5 estrelas">★★★★★</p>
+            <p>“Troquei o teclado e o mouse e o estudo rendeu mais. O setup ficou confortável de verdade.”</p>
+            <strong>Marina Alves</strong>
+            <span>São Paulo · Teclado K75 e Mouse Pulse</span>
           </article>
-          <article class="step reveal">
-            <em>02</em>
-            <h3>Feche o pedido</h3>
-            <p>No checkout, o CEP completa o endereço. Use só dados fictícios nesta demonstração.</p>
+          <article class="quote-card reveal">
+            <p class="quote-stars" aria-label="5 de 5 estrelas">★★★★★</p>
+            <p>“O SSD tirou a lentidão do notebook. Em poucos minutos o computador já estava outro.”</p>
+            <strong>Caio Mendes</strong>
+            <span>Curitiba · SSD NVMe 1 TB</span>
           </article>
-          <article class="step reveal">
-            <em>03</em>
-            <h3>Acompanhe o Pix</h3>
-            <p>A tela mostra o pagamento iniciado, o cancelamento ou a falha. A prévia de sucesso não aprova nada.</p>
+          <article class="quote-card reveal">
+            <p class="quote-stars" aria-label="5 de 5 estrelas">★★★★★</p>
+            <p>“O headset melhorou as aulas e as calls. Finalmente ouço e falo sem esforço.”</p>
+            <strong>Lia Rocha</strong>
+            <span>Belo Horizonte · Headset Studio H1</span>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section" style="padding-top:0">
-      <div class="wrap quote-grid">
-        <article class="quote-card reveal">
-          <p>“Troquei o teclado e o mouse e o estudo rendeu mais. O setup ficou confortável de verdade.”</p>
-          <strong>Marina · cliente</strong>
-        </article>
-        <article class="quote-card reveal">
-          <p>“O SSD tirou a lentidão do notebook. Em poucos minutos o computador já estava outro.”</p>
-          <strong>Caio · cliente</strong>
-        </article>
-        <article class="quote-card reveal">
-          <p>“O headset melhorou as aulas e as calls. Finalmente ouço e falo sem esforço.”</p>
-          <strong>Lia · cliente</strong>
-        </article>
+    <section class="section" id="como-funciona">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Passo a passo</p>
+            <h2>Como comprar</h2>
+            <p class="section-lead">Do produto ao Pix, em três passos simples.</p>
+          </div>
+          <a class="btn btn-ghost" href="#catalogo">Ver produtos</a>
+        </div>
+        <div class="steps">
+          <article class="step reveal">
+            <span class="step-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6.5"/><path d="M16 16.5 21 21"/></svg>
+            </span>
+            <em>01</em>
+            <h3>Escolha o upgrade</h3>
+            <p>Busque, filtre por categoria e abra o produto. Dá para ver os detalhes ou colocar direto na sacola.</p>
+          </article>
+          <article class="step reveal">
+            <span class="step-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg>
+            </span>
+            <em>02</em>
+            <h3>Feche o pedido</h3>
+            <p>Informe seus dados no checkout. O CEP completa o endereço e você revisa o valor antes de pagar.</p>
+          </article>
+          <article class="step reveal">
+            <span class="step-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><path d="M13 13h3v3h-3zM18 13h2v2h-2zM13 18h2v2h-2zM17 17h3v3h-3z"/></svg>
+            </span>
+            <em>03</em>
+            <h3>Pague com Pix</h3>
+            <p>Copie o código, acompanhe o status do pagamento e volte à loja quando quiser continuar comprando.</p>
+          </article>
+        </div>
       </div>
     </section>
 
